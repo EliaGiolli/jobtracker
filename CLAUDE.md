@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # JobTracker
 
 Job application tracker built to learn **NgRx Signal Store** and **Angular Material**. Portfolio project, junior level.
@@ -30,6 +34,13 @@ The app runs **in the browser only**: no SSR, no hydration.
 | `npm run format:check` | Prettier check (used in CI)                           |
 | `npm test`             | Vitest in watch mode (`ng test`)                      |
 | `npm run test:ci`      | Single run with v8 coverage (`text-summary` + `lcov`) |
+
+Run a single spec or test (Angular `unit-test` builder flags, not raw Vitest):
+
+```bash
+npx ng test --no-watch --include=src/app/app.spec.ts   # one file
+npx ng test --no-watch --filter="^App"                  # by suite/test name regex
+```
 
 Use the built-in Angular and Vitest tooling. Do **not** add the Analog.js Vite/Vitest plugin: it causes conflicts here.
 
