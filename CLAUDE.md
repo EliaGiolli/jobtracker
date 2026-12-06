@@ -1,0 +1,105 @@
+# JobTracker
+
+Job application tracker built to learn **NgRx Signal Store** and **Angular Material**. Portfolio project, junior level.
+Users save job postings, track their status, mark favorites, and filter them with user-defined categories.
+
+**Language: everything is in English** (code, comments, commits, docs, UI text).
+
+## Stack
+
+| Layer     | Choice                                                                                        |
+| --------- | --------------------------------------------------------------------------------------------- |
+| Framework | Angular 22, standalone, zoneless, OnPush, strict TypeScript, Node 24 LTS                      |
+| State     | `@ngrx/signals` (+ entities, `rxMethod`), `@angular-architects/ngrx-toolkit` (`withDevtools`) |
+| UI        | `@angular/material` + `@angular/cdk` (M3 theme); Tailwind v4 for layout only, no preflight    |
+| Backend   | Supabase: Postgres + Auth + RLS (local CLI + Docker; cloud for dev and prod)                  |
+| Tests     | Vitest through the built-in Angular `unit-test` builder; one Playwright flow                  |
+| Deploy    | Vercel (static SPA), driven from GitHub Actions                                               |
+
+Not installed yet: Material, NgRx, Supabase, Playwright. They arrive in later PRs (see `docs/ROADMAP.md` once it exists).
+The app runs **in the browser only**: no SSR, no hydration.
+
+## Commands
+
+| Command                | What it does                                          |
+| ---------------------- | ----------------------------------------------------- |
+| `npm start`            | Dev server                                            |
+| `npm run build`        | Production build                                      |
+| `npm run lint`         | angular-eslint (strict TS + template accessibility)   |
+| `npm run format`       | Prettier write                                        |
+| `npm run format:check` | Prettier check (used in CI)                           |
+| `npm test`             | Vitest in watch mode (`ng test`)                      |
+| `npm run test:ci`      | Single run with v8 coverage (`text-summary` + `lcov`) |
+
+Use the built-in Angular and Vitest tooling. Do **not** add the Analog.js Vite/Vitest plugin: it causes conflicts here.
+
+## Architecture rules
+
+1. Only `*.api.ts` services talk to Supabase. Stores call the apis. Components use only stores.
+2. **Real authorization is RLS.** The Supabase public key ships in the bundle, so every table has RLS on and policies filter on `user_id = (select auth.uid())`. Guards are UX only.
+3. Validate twice: in the form (UX) and with `CHECK` / `NOT NULL` constraints in the database.
+4. **The URL is the source of truth for filters.** Controls write query params, the page reads them (`withComponentInputBinding`) and passes them to the store.
+5. Filtering happens on the client with `withComputed`.
+6. No classic NgRx (actions, reducers, effects) and no Supabase Realtime in the MVP.
+
+## Folder structure
+
+```
+src/app/
+  app.ts, app.config.ts, app.routes.ts
+  core/       singletons used at startup, grouped by area (store + api + guard together)
+              auth/, theme/, errors/, supabase/, layout/
+  shared/     reusable, no domain logic: store/, ui/, pipes/, utils/, directives/
+  features/   one folder per feature; inside, split by type (data/, store/, pages/, components/)
+```
+
+- Something used by one feature stays in that feature; move it to `shared/` when a second feature uses it.
+- Create folders only when they contain something.
+- No `interceptors/` (supabase-js uses `fetch`, not `HttpClient`). One `utils/` folder, no `helpers/`.
+- Signal Store has no root store: each store is an injectable service. `providedIn: 'root'` for global stores, component or route `providers` for local ones. Every store uses `withDevtools('name')`.
+- File names follow the Angular 22 CLI (no `.component` suffix: `bar-baz.ts`, `bar-baz.html`). Stores are `*.store.ts`, apis are `*.api.ts`.
+
+## Code conventions
+
+- Standalone components only, `ChangeDetectionStrategy.OnPush`, zoneless (no `zone.js`).
+- `inject()` instead of constructor injection. `input()` / `output()` / `model()` instead of decorators.
+- Signals for state; `computed` for derived values. Use `rxMethod` only for async flows in stores.
+- Built-in control flow (`@if`, `@for`, `@switch`), never `*ngIf` / `*ngFor`.
+- No `any`. Prefer `unknown` and narrowing.
+- Material for components and behavior; Tailwind only for layout. Colors come from `--mat-sys-*` tokens, never hex values. Do not override Material's internal selectors: use `mat.*-overrides()` mixins.
+- Category colors are token names (`cat-1` … `cat-8`), never hex. Status colors are semantic and separate.
+- Accessibility is required: every field has a label, visible focus, full keyboard support, contrast ≥ 4.5:1 in light and dark. Icon buttons need `aria-label` and `matTooltip`.
+- Conventional Commits, in English. One roadmap task = one commit. Branches are `<type>/<name>`.
+
+## Tests
+
+- When a task creates an important file (store, store feature, utility, guard, component with logic), the same commit adds a `*.spec.ts` with 2–4 tests on the main behavior.
+- Coverage thresholds are raised only in the polish PR.
+
+## Supabase rules
+
+- **Never** use the `service_role` key in the frontend.
+- Schema changes only through migration files in `supabase/migrations` (`supabase migration new`). No changes through the dashboard.
+- Migrations must stay compatible with the frontend already deployed (expand, deploy, contract). Never ship a destructive migration together with the code that requires it.
+- Secrets live in `.env` (gitignored): only CLI secrets such as `SUPABASE_ACCESS_TOKEN`. The Supabase URL and public key live in `environment*.ts`. Do not read `.env*`.
+- Never run `supabase db push`, `supabase link`, or anything with `--linked`. The Supabase MCP server points to the **dev** project only.
+
+## Sources of truth, in order
+
+1. Angular CLI MCP server (`ng mcp`) for Angular APIs and best practices.
+2. Context7 (`ctx7`) for any other library or framework documentation.
+3. Supabase MCP server for database questions.
+
+Do not rely on memory for API details: Angular 22, NgRx and Material change often.
+
+## Definition of done
+
+A task is done only when all of these pass locally:
+
+1. `npm run format:check`
+2. `npm run lint`
+3. `npm run test:ci`
+4. `npm run build`
+5. For UI changes: checked in the browser with Playwright (including keyboard and dark mode).
+
+Every commit must be green so history stays bisectable. After each commit, stop and report: what changed, how it was verified, problems or decisions.
