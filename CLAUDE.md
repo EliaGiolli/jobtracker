@@ -20,7 +20,7 @@ Users save job postings, track their status, mark favorites, and filter them wit
 | Tests     | Vitest through the built-in Angular `unit-test` builder; one Playwright flow                  |
 | Deploy    | Vercel (static SPA), driven from GitHub Actions                                               |
 
-Not installed yet: Material, NgRx, Supabase, Playwright. They arrive in later PRs (see `docs/ROADMAP.md` once it exists).
+Not installed yet: Material, NgRx, Supabase, Playwright. They arrive in later PRs (see `docs/ROADMAP.md`).
 The app runs **in the browser only**: no SSR, no hydration.
 
 ## Commands

@@ -33,7 +33,7 @@ I build this with [Claude Code](https://claude.com/claude-code), with a human in
 
 ## Roadmap (MVP)
 
-One PR per milestone, one commit per task.
+One PR per milestone, one commit per task. The full checklist is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 | PR  | Title                              | Goal                                                                |
 | --- | ---------------------------------- | ------------------------------------------------------------------- |

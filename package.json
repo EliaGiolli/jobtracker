@@ -8,8 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
-    "format": "prettier --write \"src/**/*.{ts,html,css}\" \"*.{json,js,md}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,html,css}\" \"*.{json,js,md}\"",
+    "format": "prettier --write \"src/**/*.{ts,html,css}\" \"docs/**/*.md\" \"*.{json,js,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,html,css}\" \"docs/**/*.md\" \"*.{json,js,md}\"",
     "test:ci": "ng test --no-watch --coverage --coverage-reporters=text-summary --coverage-reporters=lcov"
   },
   "private": true,
