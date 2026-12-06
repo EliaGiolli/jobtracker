@@ -1,0 +1,13 @@
+# Normalize line endings to LF in the repository and in the working copy,
+# so Prettier (endOfLine: lf) and CI on Linux agree with Windows checkouts.
+* text=auto eol=lf
+
+# Binary files
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.woff binary
+*.woff2 binary
