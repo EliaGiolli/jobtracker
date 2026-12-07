@@ -20,7 +20,7 @@ Users save job postings, track their status, mark favorites, and filter them wit
 | Tests     | Vitest through the built-in Angular `unit-test` builder; one Playwright flow                  |
 | Deploy    | Vercel (static SPA), driven from GitHub Actions                                               |
 
-Not installed yet: NgRx, Supabase, Playwright. They arrive in later PRs (see `docs/ROADMAP.md`).
+Not installed yet: Supabase, Playwright. They arrive in later PRs (see `docs/ROADMAP.md`).
 The app runs **in the browser only**: no SSR, no hydration.
 
 ## Commands
@@ -62,7 +62,17 @@ src/app/
               auth/, theme/, errors/, supabase/, layout/
   shared/     reusable, no domain logic: store/, ui/, pipes/, utils/, directives/
   features/   one folder per feature; inside, split by type (data/, store/, pages/, components/)
+src/styles/   Sass partials, on the include path (`@use 'breakpoints'`): _theme-colors (generated
+              palettes, do not edit), _layout (spacing), _breakpoints, _color-tokens
+src/styles.scss  the only place that includes `mat.theme`
 ```
+
+Reuse what already exists before writing something new:
+
+- `shared/store/with-local-storage.ts`: `withLocalStorage(key, isValid)` restores the state on init (only if the type guard accepts it) and saves every change.
+- `shared/ui/`: `app-page-header` (h1 + description + actions slot), `app-empty-state` (icon, heading, message, action slot), `app-skeleton` (loading lines, `aria-hidden`).
+- `core/theme/theme.store.ts`: `ThemeStore` (`system | light | dark`), persisted, writes `color-scheme` on `<html>`.
+- `core/layout/`: `Shell` (toolbar, theme menu, responsive sidenav) and `NotFoundPage`. New top-level pages need a route in `app.routes.ts` and, if they belong in the menu, an entry in `NAV_ITEMS` in `shell.ts`.
 
 - Something used by one feature stays in that feature; move it to `shared/` when a second feature uses it.
 - Create folders only when they contain something.
