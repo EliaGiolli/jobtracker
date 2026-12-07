@@ -1,17 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { EmptyState } from '../../../shared/ui/empty-state/empty-state';
+import { PageHeader } from '../../../shared/ui/page-header/page-header';
 
 // Placeholder: the jobs list, with its store and filters, arrives in later PRs.
 @Component({
   selector: 'app-jobs-page',
+  imports: [EmptyState, PageHeader],
   template: `
-    <h1>Jobs</h1>
-    <p>Your saved job postings will appear here.</p>
-  `,
-  styles: `
-    h1 {
-      margin: 0 0 var(--app-space-2);
-      font: var(--mat-sys-headline-small);
-    }
+    <app-page-header heading="Jobs" description="Every job posting you saved" />
+    <app-empty-state
+      icon="work"
+      heading="No jobs yet"
+      message="The job postings you save will appear here."
+    />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
