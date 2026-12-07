@@ -35,16 +35,16 @@ Rules for every commit: `npm run format:check`, `npm run lint`, `npm run test:ci
 
 ### PR 3: Material theme, design tokens and app shell
 
-- [ ] `build: add Angular Material and CDK`
-- [ ] `style: add custom M3 theme with light and dark color scheme`
-- [ ] `style: add SCSS layout layer mapped to Material tokens`
-- [ ] `style: add status and category color tokens`
-- [ ] `build: add NgRx Signals and ngrx-toolkit`
-- [ ] `feat(shared): add withLocalStorage store feature` 🧪
-- [ ] `feat(core): add ThemeStore` 🧪
-- [ ] `feat(layout): add responsive shell with sidenav and header`
-- [ ] `feat: add route skeleton and placeholder pages`
-- [ ] `feat(shared): add page-header, empty-state and skeleton components` 🧪
+- [x] `build: add Angular Material and CDK`
+- [x] `style: add custom M3 theme with light and dark color scheme`
+- [x] `style: add SCSS layout layer mapped to Material tokens`
+- [x] `style: add status and category color tokens`
+- [x] `build: add NgRx Signals and ngrx-toolkit`
+- [x] `feat(shared): add withLocalStorage store feature` 🧪
+- [x] `feat(core): add ThemeStore` 🧪
+- [x] `feat(layout): add responsive shell with sidenav and header`
+- [x] `feat: add route skeleton and placeholder pages`
+- [x] `feat(shared): add page-header, empty-state and skeleton components` 🧪
 
 **Done when** the deployed app has the shell, the chosen theme survives a refresh, and navigation works on mobile and desktop.
 
