@@ -1,0 +1,62 @@
+<header>
+  <mat-toolbar class="toolbar">
+    @if (!isExpanded()) {
+      <button
+        matIconButton
+        type="button"
+        aria-label="Open navigation"
+        matTooltip="Open navigation"
+        [attr.aria-expanded]="sidenav.opened"
+        (click)="sidenav.open()"
+      >
+        <mat-icon>menu</mat-icon>
+      </button>
+    }
+
+    <span class="title">JobTracker</span>
+
+    <button
+      matIconButton
+      type="button"
+      [attr.aria-label]="'Theme: ' + currentTheme().label"
+      matTooltip="Change theme"
+      [matMenuTriggerFor]="themeMenu"
+    >
+      <mat-icon>{{ currentTheme().icon }}</mat-icon>
+    </button>
+  </mat-toolbar>
+</header>
+
+<mat-menu #themeMenu="matMenu">
+  @for (theme of themes; track theme) {
+    <button
+      mat-menu-item
+      type="button"
+      role="menuitemradio"
+      [attr.aria-checked]="themeStore.theme() === theme"
+      (click)="themeStore.setTheme(theme)"
+    >
+      <mat-icon>{{ themeOptions[theme].icon }}</mat-icon>
+      <span>{{ themeOptions[theme].label }}</span>
+    </button>
+  }
+</mat-menu>
+
+<mat-sidenav-container class="container">
+  <mat-sidenav
+    #sidenav
+    class="sidenav"
+    [mode]="isExpanded() ? 'side' : 'over'"
+    [opened]="isExpanded()"
+  >
+    <nav aria-label="Main navigation">
+      <!-- The links arrive with the route skeleton. -->
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main class="content">
+      <ng-content />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
