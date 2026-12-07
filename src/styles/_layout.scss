@@ -1,0 +1,27 @@
+@use 'breakpoints' as bp;
+
+// Material has color, typography, shape and elevation tokens, but no spacing tokens.
+// This scale follows the Material 3 4dp grid, in rem so it grows with the user's font size.
+html {
+  --app-space-1: 0.25rem; // 4px
+  --app-space-2: 0.5rem; // 8px
+  --app-space-3: 0.75rem; // 12px
+  --app-space-4: 1rem; // 16px
+  --app-space-5: 1.5rem; // 24px
+  --app-space-6: 2rem; // 32px
+  --app-space-7: 3rem; // 48px
+  --app-space-8: 4rem; // 64px
+
+  // Page margin from the Material 3 layout guidance: 16dp on compact windows, 24dp from medium up.
+  --app-page-margin: var(--app-space-4);
+
+  @include bp.up(medium) {
+    --app-page-margin: var(--app-space-5);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

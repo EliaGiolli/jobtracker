@@ -1,0 +1,22 @@
+@use 'sass:map';
+
+// Material 3 window size classes, as minimum widths. Compact is everything below `medium`.
+// https://m3.material.io/foundations/layout/applying-layout/window-size-classes
+$min-widths: (
+  medium: 600px,
+  expanded: 840px,
+  large: 1200px,
+  extra-large: 1600px,
+);
+
+// Mobile first: applies the content from the given window size class upwards.
+// Usage in a component stylesheet: `@use 'breakpoints' as bp;` then `@include bp.up(expanded) { … }`.
+@mixin up($size-class) {
+  @if not map.has-key($min-widths, $size-class) {
+    @error 'Unknown window size class "#{$size-class}". Expected one of: #{map.keys($min-widths)}.';
+  }
+
+  @media (min-width: map.get($min-widths, $size-class)) {
+    @content;
+  }
+}
