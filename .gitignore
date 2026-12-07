@@ -43,6 +43,9 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
+# Vercel CLI (project link and pulled settings)
+.vercel/
+
 # Secrets and local Claude Code settings
 .env
 .env.*
