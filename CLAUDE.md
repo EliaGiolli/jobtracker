@@ -80,7 +80,7 @@ src/app/
 - Material for components and behavior; layout (flex, grid, spacing, breakpoints) in SCSS. Colors and typography come from `--mat-sys-*` tokens, never hex values. Do not override Material's internal selectors: use `mat.*-overrides()` mixins.
 - Styles are SCSS. The theme (`mat.theme`) is included once, in the global styles: component stylesheets only read `var(--mat-sys-*)` and never include theme mixins.
 - Spacing uses `var(--app-space-1)` … `var(--app-space-8)` (4dp grid, rem) and `var(--app-page-margin)`. Media queries are mobile first through `@use 'breakpoints' as bp;` and `@include bp.up(medium | expanded | large | extra-large)` (Material 3 window size classes), never hand-written widths.
-- Category colors are token names (`cat-1` … `cat-8`), never hex. Status colors are semantic and separate.
+- Category colors are token names (`cat-1` … `cat-8`), never hex. Status colors are semantic and separate. Both follow Material's roles: `--app-<name>`, `--app-<name>-container`, `--app-<name>-on-container` (e.g. `--app-status-offer-container`, `--app-cat-3-on-container`), defined in `src/styles/_color-tokens.scss`.
 - Accessibility is required: every field has a label, visible focus, full keyboard support, contrast ≥ 4.5:1 in light and dark. Icon buttons need `aria-label` and `matTooltip`.
 - Conventional Commits, in English. One roadmap task = one commit. Branches are `<type>/<name>`.
 

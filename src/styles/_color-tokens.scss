@@ -1,0 +1,48 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+
+// Every semantic color gets the same three roles as a Material color, from the same tones:
+//   --app-<name>               tone 40 light / 80 dark   icons, borders, text on a surface
+//   --app-<name>-container     tone 90 light / 30 dark   badge and chip backgrounds
+//   --app-<name>-on-container  tone 10 light / 90 dark   text and icons on the container
+@mixin _tonal-roles($name, $palette) {
+  --app-#{$name}: light-dark(#{map.get($palette, 40)}, #{map.get($palette, 80)});
+  --app-#{$name}-container: light-dark(#{map.get($palette, 90)}, #{map.get($palette, 30)});
+  --app-#{$name}-on-container: light-dark(#{map.get($palette, 10)}, #{map.get($palette, 90)});
+}
+
+// Job statuses. Semantic, never reused for categories. `saved` is neutral: nothing has happened yet.
+// `rejected` uses the red palette, not the error role, which stays for real UI errors.
+$_status-palettes: (
+  applied: mat.$cyan-palette,
+  interview: mat.$magenta-palette,
+  offer: mat.$green-palette,
+  rejected: mat.$red-palette,
+);
+
+// User categories. The database stores only the token name (`cat-1` … `cat-8`).
+// Ordered so that neighbors have distant hues, and none shares a palette with a status.
+$_category-palettes: (
+  cat-1: mat.$azure-palette,
+  cat-2: mat.$orange-palette,
+  cat-3: mat.$spring-green-palette,
+  cat-4: mat.$rose-palette,
+  cat-5: mat.$yellow-palette,
+  cat-6: mat.$violet-palette,
+  cat-7: mat.$chartreuse-palette,
+  cat-8: mat.$blue-palette,
+);
+
+html {
+  --app-status-saved: var(--mat-sys-on-surface-variant);
+  --app-status-saved-container: var(--mat-sys-surface-container-highest);
+  --app-status-saved-on-container: var(--mat-sys-on-surface);
+
+  @each $status, $palette in $_status-palettes {
+    @include _tonal-roles(status-#{$status}, $palette);
+  }
+
+  @each $category, $palette in $_category-palettes {
+    @include _tonal-roles($category, $palette);
+  }
+}
