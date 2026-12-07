@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
 @use './styles/theme-colors';
 @use './styles/layout';
+@use './styles/color-tokens';
 
 html {
   color-scheme: light dark;
