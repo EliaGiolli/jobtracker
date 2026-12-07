@@ -1,0 +1,44 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope
+    # A dependency joins the first group it matches, so "tooling" stays last.
+    groups:
+      angular:
+        patterns: ['@angular/*', '@angular-devkit/*']
+        exclude-patterns: ['@angular/build', '@angular/cli']
+      angular-tooling:
+        patterns: ['@angular/build', '@angular/cli', 'angular-eslint', '@angular-eslint/*']
+      ngrx:
+        patterns: ['@ngrx/*', '@angular-architects/ngrx-toolkit']
+      supabase:
+        patterns: ['@supabase/*', 'supabase']
+      tooling:
+        dependency-type: development
+    ignore:
+      # Angular majors need the code migrations run by `ng update`.
+      - dependency-name: '@angular/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@angular-eslint/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'angular-eslint'
+        update-types: ['version-update:semver-major']
+      # Angular decides which TypeScript versions are supported.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # Keep the Node types aligned with the version in .nvmrc by hand.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+      include: scope
