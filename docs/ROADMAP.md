@@ -23,12 +23,12 @@ Rules for every commit: `npm run format:check`, `npm run lint`, `npm run test:ci
 
 ### PR 2: CI pipeline and repository rules
 
-- [ ] `ci: add quality job`
-- [ ] `ci: add dependabot configuration`
-- [ ] `chore: add pull request template`
-- [ ] `chore: add vercel config`
-- [ ] `ci: add Vercel preview deployment for pull requests`
-- [ ] `ci: add production deployment on main`
+- [x] `ci: add quality job`
+- [x] `ci: add dependabot configuration`
+- [x] `chore: add pull request template`
+- [x] `chore: add vercel config`
+- [x] `ci: add Vercel preview deployment for pull requests`
+- [x] `ci: add production deployment on main`
 - [ ] Manual: Vercel project and `VERCEL_*` secrets, then a ruleset on `main` (rebase merge, required checks), CodeQL, secret scanning and push protection
 
 **Done when** the PR has green checks and a preview link, and after merge the welcome page is live in production.

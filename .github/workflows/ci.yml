@@ -79,3 +79,35 @@ jobs:
         run: >-
           gh pr comment "$PR_NUMBER" --edit-last --create-if-none
           --body "Preview: $PREVIEW_URL (commit $COMMIT_SHA)"
+
+  deploy:
+    needs: quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_CLI_VERSION: 68.6.0
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global "vercel@$VERCEL_CLI_VERSION"
+      - run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - run: vercel build --prod --token="$VERCEL_TOKEN"
+      - id: deploy
+        run: |
+          output=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+          url=$(grep -oE 'https://[^" ]+\.vercel\.app' <<< "$output" | head -n 1)
+          if [ -z "$url" ]; then
+            echo "::error::No deployment URL in the Vercel CLI output"
+            exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
