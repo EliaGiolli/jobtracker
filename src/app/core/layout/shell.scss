@@ -1,0 +1,29 @@
+// The shell fills the viewport: app bar on top, drawer and content share the rest.
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.toolbar {
+  gap: var(--app-space-2);
+  border-block-end: 1px solid var(--mat-sys-outline-variant);
+}
+
+.title {
+  flex: 1;
+  font: var(--mat-sys-title-large);
+}
+
+.container {
+  flex: 1;
+}
+
+.sidenav {
+  // Material 3 navigation drawer width, never wider than most of a small screen.
+  width: min(22.5rem, 85vw);
+}
+
+.content {
+  padding: var(--app-page-margin);
+}
