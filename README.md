@@ -13,7 +13,9 @@ Save job postings, follow each application from first look to offer, and filter 
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-deploy-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-> **Status: work in progress.** The tooling is in place; the app itself is built PR by PR (see the roadmap).
+> **Status: work in progress.** Tooling, CI and deploy are in place; the app itself is built PR by PR (see the roadmap).
+>
+> **Live:** https://jobtracker-three-ashen.vercel.app
 
 ## Goal
 
@@ -30,6 +32,34 @@ I build this with [Claude Code](https://claude.com/claude-code), with a human in
 - **Guardrails in the repo.** [CLAUDE.md](CLAUDE.md) holds the architecture and conventions. `.claude/settings.json` limits what Claude can run, and a hook formats and lints every file it edits.
 - **Up-to-date knowledge.** The Angular CLI MCP server and the official Angular and Supabase agent skills (in `.claude/skills/`) keep the generated code aligned with current APIs.
 - **Same checks as any contributor.** Every commit must pass format, lint, tests and build.
+
+## CI/CD
+
+One GitHub Actions workflow, [`ci.yml`](.github/workflows/ci.yml), runs on every pull request and on every push to `main`:
+
+| Job       | When                                        | What it does                                                                                                            |
+| --------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `quality` | every pull request and every push to `main` | `npm ci`, format check, lint, unit tests with coverage (uploaded as an artifact), production build, `npm audit` (high+) |
+| `preview` | pull requests from this repository          | after `quality` passes, deploys a Vercel preview and comments the link on the pull request                              |
+| `deploy`  | push to `main` (after a merge)              | after `quality` passes, deploys to production on Vercel                                                                 |
+
+- **Only the pipeline deploys.** Vercel's own Git deployments are turned off in [`vercel.json`](vercel.json), so code that fails the checks never goes live.
+- **The Vercel CLI is not a project dependency.** The deploy jobs install a pinned version, which keeps its large dependency tree out of the app and out of `npm audit`.
+- Node.js comes from [`.nvmrc`](.nvmrc), the same version for local work and CI.
+- A newer push to a pull request cancels the outdated run; runs on `main` always finish.
+- Database and end-to-end jobs join the pipeline with Supabase (PR 5 and PR 6).
+
+## Repository security
+
+The repository is public, so the rules are written down here:
+
+- **Protected `main`.** A ruleset requires a pull request and a green `quality` check before merging, allows only rebase merges (linear history, one commit per roadmap task), and blocks force pushes and branch deletion. Nobody can bypass it, the owner included.
+- **Least-privilege workflows.** The workflow token is read-only by default; only the `preview` job may write, to comment on pull requests.
+- **Secrets stay out of the code.** The Vercel token and project IDs live in GitHub Actions secrets and are masked in logs. Pull requests from forks and from Dependabot do not receive them, so their preview job is skipped. Local `.env` files are gitignored.
+- **Secret scanning with push protection.** GitHub blocks a push that contains a known token format.
+- **CodeQL** (default setup) scans the TypeScript code and the GitHub Actions workflows on every pull request, on `main` and once a week.
+- **Dependabot** ([`dependabot.yml`](.github/dependabot.yml)) opens grouped update pull requests: npm weekly, GitHub Actions monthly. Angular majors are done by hand with `ng update`, which also runs the code migrations.
+- **Database access** (from PR 4): the Supabase public key ships in the browser bundle by design, so every table has row level security. The `service_role` key is never used in the frontend.
 
 ## Roadmap (MVP)
 

@@ -29,7 +29,7 @@ Rules for every commit: `npm run format:check`, `npm run lint`, `npm run test:ci
 - [x] `chore: add vercel config`
 - [x] `ci: add Vercel preview deployment for pull requests`
 - [x] `ci: add production deployment on main`
-- [ ] Manual: Vercel project and `VERCEL_*` secrets, then a ruleset on `main` (rebase merge, required checks), CodeQL, secret scanning and push protection
+- [x] Manual: Vercel project and `VERCEL_*` secrets, then a ruleset on `main` (rebase merge, required checks), CodeQL, secret scanning and push protection
 
 **Done when** the PR has green checks and a preview link, and after merge the welcome page is live in production.
 
