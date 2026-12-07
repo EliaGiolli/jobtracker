@@ -37,7 +37,7 @@ Rules for every commit: `npm run format:check`, `npm run lint`, `npm run test:ci
 
 - [ ] `build: add Angular Material and CDK`
 - [ ] `style: add custom M3 theme with light and dark color scheme`
-- [ ] `style: add Tailwind layout layer mapped to Material tokens`
+- [ ] `style: add SCSS layout layer mapped to Material tokens`
 - [ ] `style: add status and category color tokens`
 - [ ] `build: add NgRx Signals and ngrx-toolkit`
 - [ ] `feat(shared): add withLocalStorage store feature` 🧪

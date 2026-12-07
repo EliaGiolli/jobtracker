@@ -15,12 +15,12 @@ Users save job postings, track their status, mark favorites, and filter them wit
 | --------- | --------------------------------------------------------------------------------------------- |
 | Framework | Angular 22, standalone, zoneless, OnPush, strict TypeScript, Node 24 LTS                      |
 | State     | `@ngrx/signals` (+ entities, `rxMethod`), `@angular-architects/ngrx-toolkit` (`withDevtools`) |
-| UI        | `@angular/material` + `@angular/cdk` (M3 theme); Tailwind v4 for layout only, no preflight    |
+| UI        | `@angular/material` + `@angular/cdk` (M3 theme); SCSS for theme and layout, no Tailwind       |
 | Backend   | Supabase: Postgres + Auth + RLS (local CLI + Docker; cloud for dev and prod)                  |
 | Tests     | Vitest through the built-in Angular `unit-test` builder; one Playwright flow                  |
 | Deploy    | Vercel (static SPA), driven from GitHub Actions                                               |
 
-Not installed yet: Material, NgRx, Supabase, Playwright. They arrive in later PRs (see `docs/ROADMAP.md`).
+Not installed yet: NgRx, Supabase, Playwright. They arrive in later PRs (see `docs/ROADMAP.md`).
 The app runs **in the browser only**: no SSR, no hydration.
 
 ## Commands
@@ -77,7 +77,8 @@ src/app/
 - Signals for state; `computed` for derived values. Use `rxMethod` only for async flows in stores.
 - Built-in control flow (`@if`, `@for`, `@switch`), never `*ngIf` / `*ngFor`.
 - No `any`. Prefer `unknown` and narrowing.
-- Material for components and behavior; Tailwind only for layout. Colors come from `--mat-sys-*` tokens, never hex values. Do not override Material's internal selectors: use `mat.*-overrides()` mixins.
+- Material for components and behavior; layout (flex, grid, spacing, breakpoints) in SCSS. Colors and typography come from `--mat-sys-*` tokens, never hex values. Do not override Material's internal selectors: use `mat.*-overrides()` mixins.
+- Styles are SCSS. The theme (`mat.theme`) is included once, in the global styles: component stylesheets only read `var(--mat-sys-*)` and never include theme mixins.
 - Category colors are token names (`cat-1` … `cat-8`), never hex. Status colors are semantic and separate.
 - Accessibility is required: every field has a label, visible focus, full keyboard support, contrast ≥ 4.5:1 in light and dark. Icon buttons need `aria-label` and `matTooltip`.
 - Conventional Commits, in English. One roadmap task = one commit. Branches are `<type>/<name>`.
