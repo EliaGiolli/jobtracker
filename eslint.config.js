@@ -30,6 +30,8 @@ module.exports = defineConfig([
       '@angular-eslint/prefer-inject': 'error',
       '@angular-eslint/prefer-output-readonly': 'error',
       '@typescript-eslint/no-explicit-any': 'error',
+      // Angular components are often empty classes: the decorator holds the template.
+      '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
     },
   },
   {

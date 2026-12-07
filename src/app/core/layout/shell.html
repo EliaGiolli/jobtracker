@@ -50,7 +50,22 @@
     [opened]="isExpanded()"
   >
     <nav aria-label="Main navigation">
-      <!-- The links arrive with the route skeleton. -->
+      <mat-nav-list>
+        @for (item of navItems; track item.path) {
+          <a
+            mat-list-item
+            [routerLink]="item.path"
+            routerLinkActive
+            #link="routerLinkActive"
+            [activated]="link.isActive"
+            ariaCurrentWhenActive="page"
+            (click)="closeIfModal(sidenav)"
+          >
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ item.label }}</span>
+          </a>
+        }
+      </mat-nav-list>
     </nav>
   </mat-sidenav>
 
