@@ -13,7 +13,7 @@ Save job postings, follow each application from first look to offer, and filter 
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-deploy-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-> **Status: work in progress.** Tooling, CI, deploy, the Material theme and the app shell are in place; the features are built PR by PR (see the roadmap).
+> **Status: work in progress.** Tooling, CI, deploy, the Material theme, the app shell and the Supabase foundation are in place; the features are built PR by PR (see the roadmap).
 >
 > **Live:** https://jobtracker-three-ashen.vercel.app
 
@@ -135,7 +135,7 @@ One PR per milestone, one commit per task. The full checklist is in [docs/ROADMA
 | 1   | Tooling and Claude Code setup      | ESLint, Prettier, Vitest coverage, CLAUDE.md, hooks, MCP and skills |
 | 2   | CI pipeline and repository rules   | GitHub Actions, Dependabot, Vercel previews and production deploy   |
 | 3   | Material theme and app shell       | M3 theme with dark mode, design tokens, responsive layout           |
-| 4   | Supabase foundation                | Local Supabase, client, environments, generated types               |
+| 4   | Supabase foundation                | Local Supabase, client, environments, error handling                |
 | 5   | Authentication                     | Sign up, log in, log out, route guards, first e2e test              |
 | 6   | Jobs schema with RLS               | Jobs table, row level security, pgTAP tests                         |
 | 7   | Jobs data layer and store          | API service and Signal Store for jobs                               |
