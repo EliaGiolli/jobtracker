@@ -52,12 +52,12 @@ Rules for every commit: `npm run format:check`, `npm run lint`, `npm run test:ci
 
 ### PR 4: Supabase foundation
 
-- [ ] `build: add Supabase CLI and database scripts`
-- [ ] `feat(core): add Supabase client and environments`
-- [ ] `feat(core): add Supabase error mapping` 🧪
-- [ ] `feat(core): add notifier and global error handler`
-- [ ] `feat(shared): add withRequestStatus store feature` 🧪
-- [ ] `chore: add Supabase MCP server for dev project`
+- [x] `build: add Supabase CLI and database scripts`
+- [x] `feat(core): add Supabase client and environments`
+- [x] `feat(core): add Supabase error mapping` 🧪
+- [x] `feat(core): add notifier and global error handler`
+- [x] `feat(shared): add withRequestStatus store feature` 🧪
+- [x] `chore: add Supabase MCP server for dev project`
 - [ ] Manual: Supabase dev and prod projects, Site URL and redirect URLs
 
 **Done when** `db:start` works locally and the app connects to the dev project.
