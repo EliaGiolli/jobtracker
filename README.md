@@ -171,3 +171,15 @@ Run a single spec:
 ```bash
 npx ng test --no-watch --include=src/app/app.spec.ts
 ```
+
+### Local database
+
+Requires [Docker](https://docs.docker.com/get-started/get-docker/). The Supabase CLI is a dev dependency, so there is nothing else to install.
+
+```bash
+npm run db:start   # Postgres, Auth, API and Studio (http://localhost:54323)
+npm run db:status  # local URLs and keys
+npm run db:reset   # recreate the database from migrations and seed
+npm run db:test    # pgTAP tests
+npm run db:stop    # stop the containers, data is kept
+```
