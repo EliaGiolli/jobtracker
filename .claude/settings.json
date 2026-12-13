@@ -22,7 +22,10 @@
       "Read(./.env.*)",
       "Bash(*supabase db push*)",
       "Bash(*supabase link*)",
-      "Bash(*--linked*)"
+      "Bash(*--linked*)",
+      "Bash(*--remote*)",
+      "Bash(*--project-ref*)",
+      "Bash(*--db-url*)"
     ]
   },
   "hooks": {
