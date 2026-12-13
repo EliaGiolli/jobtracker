@@ -40,7 +40,7 @@ src/
   app/
     app.ts, app.config.ts, app.routes.ts
     core/                     singletons used at startup, grouped by area
-      errors/                 AppError and toAppError (readable Supabase errors)
+      errors/                 toAppError (readable errors), Notifier, GlobalErrorHandler
       layout/                 shell (top app bar, theme menu, navigation drawer), 404 page
       supabase/               SUPABASE_CLIENT injection token
       theme/                  ThemeStore
