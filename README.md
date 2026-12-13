@@ -45,7 +45,7 @@ src/
       supabase/               SUPABASE_CLIENT injection token
       theme/                  ThemeStore
     shared/                   reusable, no domain logic
-      store/                  withLocalStorage store feature
+      store/                  withLocalStorage and withRequestStatus store features
       ui/                     page-header, empty-state, skeleton
     features/                 one folder per feature
       dashboard/pages/
@@ -95,6 +95,7 @@ export const ThemeStore = signalStore(
 
 - **`ThemeStore`** (`core/theme/`) holds the theme choice: `system`, `light` or `dark`. A hook writes it to `color-scheme` on `<html>`, so every Material token switches at once. The shell's theme menu reads it and calls `setTheme`.
 - **`withLocalStorage(key, isValid)`** (`shared/store/`) is a reusable store feature: on init it restores the saved state only if the type guard accepts it (corrupted or old data is ignored), then saves every change. Any store can add it in one line.
+- **`withRequestStatus()`** (`shared/store/`) tracks a request as one value (`idle`, `pending`, `fulfilled` or an error), so impossible states like "loading and failed" cannot exist. The error carries a `kind` for the code and a readable `message` for the user.
 - **Coming next:** a jobs store with `@ngrx/signals/entities` and `rxMethod` for the Supabase calls, and a categories store. Components only talk to stores; only `*.api.ts` services talk to Supabase.
 
 ## CI/CD
