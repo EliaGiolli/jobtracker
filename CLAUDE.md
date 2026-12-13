@@ -77,6 +77,7 @@ src/styles.scss  the only place that includes `mat.theme`
 Reuse what already exists before writing something new:
 
 - `shared/store/with-local-storage.ts`: `withLocalStorage(key, isValid)` restores the state on init (only if the type guard accepts it) and saves every change.
+- `shared/store/with-request-status.ts`: `withRequestStatus()` adds `requestStatus`, `isPending`, `isFulfilled` and `error` (`{ kind, message }`). Update it with `setPending()`, `setFulfilled()` and `setError(error)` inside `patchState`.
 - `shared/ui/`: `app-page-header` (h1 + description + actions slot), `app-empty-state` (icon, heading, message, action slot), `app-skeleton` (loading lines, `aria-hidden`).
 - `core/theme/theme.store.ts`: `ThemeStore` (`system | light | dark`), persisted, writes `color-scheme` on `<html>`.
 - `core/supabase/supabase-client.ts`: `SUPABASE_CLIENT` token. `*.api.ts` services use `inject(SUPABASE_CLIENT)`; tests provide a fake.
