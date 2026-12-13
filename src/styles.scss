@@ -32,3 +32,12 @@ body {
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 }
+
+// The snackbar has an inverted background, where the default focus ring is too faint.
+mat-snack-bar-container {
+  @include mat.strong-focus-indicators(
+    (
+      border-color: var(--mat-sys-inverse-primary),
+    )
+  );
+}

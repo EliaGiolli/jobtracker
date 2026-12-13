@@ -81,6 +81,7 @@ Reuse what already exists before writing something new:
 - `core/theme/theme.store.ts`: `ThemeStore` (`system | light | dark`), persisted, writes `color-scheme` on `<html>`.
 - `core/supabase/supabase-client.ts`: `SUPABASE_CLIENT` token. `*.api.ts` services use `inject(SUPABASE_CLIENT)`; tests provide a fake.
 - `core/errors/app-error.ts`: `toAppError(error)` turns any Supabase error into an `AppError` (`kind` for code, `message` safe to show). In `*.api.ts`: `if (error) throw toAppError(error);`.
+- `core/errors/notifier.ts`: `Notifier` shows snackbars: `success(message)` closes by itself, `error(message)` stays until dismissed. `GlobalErrorHandler` sends it every uncaught error; handle expected errors where they happen.
 - `core/layout/`: `Shell` (toolbar, theme menu, responsive sidenav) and `NotFoundPage`. New top-level pages need a route in `app.routes.ts` and, if they belong in the menu, an entry in `NAV_ITEMS` in `shell.ts`.
 
 - Something used by one feature stays in that feature; move it to `shared/` when a second feature uses it.
