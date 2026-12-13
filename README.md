@@ -30,7 +30,7 @@ I build this with [Claude Code](https://claude.com/claude-code), with a human in
 - **Plan first.** The architecture and the roadmap are written before the code. Claude works on one task at a time.
 - **One task = one commit.** After each commit Claude stops and reports what changed and how it was checked. I review it and give the go-ahead for the next one. Commits carry a `Co-Authored-By` trailer.
 - **Guardrails in the repo.** [CLAUDE.md](CLAUDE.md) holds the architecture and conventions. `.claude/settings.json` limits what Claude can run, and a hook formats and lints every file it edits.
-- **Up-to-date knowledge.** The Angular CLI MCP server and the official Angular and Supabase agent skills (in `.claude/skills/`) keep the generated code aligned with current APIs.
+- **Up-to-date knowledge.** The Angular CLI MCP server, the Supabase MCP server (read-only, development project only) and the official Angular and Supabase agent skills (in `.claude/skills/`) keep the generated code aligned with current APIs.
 - **Same checks as any contributor.** Every commit must pass format, lint, tests and build.
 
 ## Project structure

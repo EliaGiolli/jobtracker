@@ -117,7 +117,7 @@ Reuse what already exists before writing something new:
 - Schema changes only through migration files in `supabase/migrations` (`supabase migration new`). No changes through the dashboard.
 - Migrations must stay compatible with the frontend already deployed (expand, deploy, contract). Never ship a destructive migration together with the code that requires it.
 - Secrets live in `.env` (gitignored): only CLI secrets such as `SUPABASE_ACCESS_TOKEN`. The Supabase URL and public key live in `environment*.ts`. Do not read `.env*`.
-- Never run `supabase db push`, `supabase link`, or anything with `--remote` (or the deprecated `--linked`, `--project-ref`, `--db-url`). The Supabase MCP server points to the **dev** project only.
+- Never run `supabase db push`, `supabase link`, or anything with `--remote` (or the deprecated `--linked`, `--project-ref`, `--db-url`). The `supabase` MCP server in `.mcp.json` is read-only and points to the **dev** project only.
 
 ## Sources of truth, in order
 
