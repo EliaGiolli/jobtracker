@@ -20,7 +20,7 @@ Users save job postings, track their status, mark favorites, and filter them wit
 | Tests     | Vitest through the built-in Angular `unit-test` builder; one Playwright flow                  |
 | Deploy    | Vercel (static SPA), driven from GitHub Actions                                               |
 
-Not installed yet: Supabase, Playwright. They arrive in later PRs (see `docs/ROADMAP.md`).
+Not installed yet: Playwright. It arrives in a later PR (see `docs/ROADMAP.md`).
 The app runs **in the browser only**: no SSR, no hydration.
 
 ## Commands
@@ -34,6 +34,11 @@ The app runs **in the browser only**: no SSR, no hydration.
 | `npm run format:check` | Prettier check (used in CI)                           |
 | `npm test`             | Vitest in watch mode (`ng test`)                      |
 | `npm run test:ci`      | Single run with v8 coverage (`text-summary` + `lcov`) |
+| `npm run db:start`     | Local Supabase stack (needs Docker running)           |
+| `npm run db:stop`      | Stop the stack, data is kept                          |
+| `npm run db:status`    | Local URLs and keys                                   |
+| `npm run db:reset`     | Recreate the local database from migrations and seed  |
+| `npm run db:test`      | pgTAP tests in `supabase/tests`                       |
 
 Run a single spec or test (Angular `unit-test` builder flags, not raw Vitest):
 
@@ -102,6 +107,7 @@ Reuse what already exists before writing something new:
 ## Supabase rules
 
 - **Never** use the `service_role` key in the frontend.
+- The CLI is v3: commands target the **local** stack by default, and the config is `supabase/config.jsonc` (not `config.toml`).
 - Schema changes only through migration files in `supabase/migrations` (`supabase migration new`). No changes through the dashboard.
 - Migrations must stay compatible with the frontend already deployed (expand, deploy, contract). Never ship a destructive migration together with the code that requires it.
 - Secrets live in `.env` (gitignored): only CLI secrets such as `SUPABASE_ACCESS_TOKEN`. The Supabase URL and public key live in `environment*.ts`. Do not read `.env*`.
