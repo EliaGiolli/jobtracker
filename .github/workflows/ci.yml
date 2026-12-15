@@ -35,6 +35,27 @@ jobs:
           path: coverage/
           if-no-files-found: error
 
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      # Only what the app uses: no dashboard and no test mailbox.
+      - run: npm run db:start -- --exclude studio,postgres-meta,mailpit
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
   preview:
     needs: quality
     # Fork and Dependabot pull requests do not receive the Vercel secrets.
@@ -81,7 +102,7 @@ jobs:
           --body "Preview: $PREVIEW_URL (commit $COMMIT_SHA)"
 
   deploy:
-    needs: quality
+    needs: [quality, e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10

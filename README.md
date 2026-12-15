@@ -105,14 +105,16 @@ One GitHub Actions workflow, [`ci.yml`](.github/workflows/ci.yml), runs on every
 | Job       | When                                        | What it does                                                                                                            |
 | --------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `quality` | every pull request and every push to `main` | `npm ci`, format check, lint, unit tests with coverage (uploaded as an artifact), production build, `npm audit` (high+) |
+| `e2e`     | every pull request and every push to `main` | starts Supabase in the runner and runs the Playwright tests against it; keeps the report when they fail                 |
 | `preview` | pull requests from this repository          | after `quality` passes, deploys a Vercel preview and comments the link on the pull request                              |
-| `deploy`  | push to `main` (after a merge)              | after `quality` passes, deploys to production on Vercel                                                                 |
+| `deploy`  | push to `main` (after a merge)              | after `quality` and `e2e` pass, deploys to production on Vercel                                                         |
 
 - **Only the pipeline deploys.** Vercel's own Git deployments are turned off in [`vercel.json`](vercel.json), so code that fails the checks never goes live.
 - **The Vercel CLI is not a project dependency.** The deploy jobs install a pinned version, which keeps its large dependency tree out of the app and out of `npm audit`.
 - Node.js comes from [`.nvmrc`](.nvmrc), the same version for local work and CI.
 - A newer push to a pull request cancels the outdated run; runs on `main` always finish.
-- Database and end-to-end jobs join the pipeline with Supabase (PR 5 and PR 6).
+- The end-to-end tests use a throwaway local Supabase, so they need no secrets and never touch the cloud projects.
+- A database job joins the pipeline with the first migration (PR 6).
 
 ## Repository security
 
