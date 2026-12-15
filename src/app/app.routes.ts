@@ -8,13 +8,14 @@ export const routes: Routes = [
     path: 'login',
     title: 'Sign in | JobTracker',
     canActivate: [guestGuard],
-    loadComponent: () => import('./features/auth/pages/login-page').then((m) => m.LoginPage),
+    loadComponent: () => import('./features/auth/pages/login/login-page').then((m) => m.LoginPage),
   },
   {
     path: 'register',
     title: 'Create an account | JobTracker',
     canActivate: [guestGuard],
-    loadComponent: () => import('./features/auth/pages/register-page').then((m) => m.RegisterPage),
+    loadComponent: () =>
+      import('./features/auth/pages/register/register-page').then((m) => m.RegisterPage),
   },
   {
     path: 'dashboard',
