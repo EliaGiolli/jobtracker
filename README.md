@@ -107,12 +107,13 @@ export const ThemeStore = signalStore(
 
 One GitHub Actions workflow, [`ci.yml`](.github/workflows/ci.yml), runs on every pull request and on every push to `main`:
 
-| Job       | When                                        | What it does                                                                                                            |
-| --------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `quality` | every pull request and every push to `main` | `npm ci`, format check, lint, unit tests with coverage (uploaded as an artifact), production build, `npm audit` (high+) |
-| `e2e`     | every pull request and every push to `main` | starts Supabase in the runner and runs the Playwright tests against it; keeps the report when they fail                 |
-| `preview` | pull requests from this repository          | after `quality` passes, deploys a Vercel preview and comments the link on the pull request                              |
-| `deploy`  | push to `main` (after a merge)              | after `quality` and `e2e` pass, deploys to production on Vercel                                                         |
+| Job        | When                                        | What it does                                                                                                                       |
+| ---------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `quality`  | every pull request and every push to `main` | `npm ci`, format check, lint, unit tests with coverage (uploaded as an artifact), production build, `npm audit` (high+)            |
+| `database` | every pull request and every push to `main` | applies every migration from zero on a local Supabase, then runs `db:lint`, the pgTAP tests and a check that the types are current |
+| `e2e`      | every pull request and every push to `main` | starts Supabase in the runner and runs the Playwright tests against it; keeps the report when they fail                            |
+| `preview`  | pull requests from this repository          | after `quality` passes, deploys a Vercel preview and comments the link on the pull request                                         |
+| `deploy`   | push to `main` (after a merge)              | after `quality`, `database` and `e2e` pass, deploys to production on Vercel                                                        |
 
 - **Only the pipeline deploys.** Vercel's own Git deployments are turned off in [`vercel.json`](vercel.json), so code that fails the checks never goes live.
 - **The Vercel CLI is not a project dependency.** The deploy jobs install a pinned version, which keeps its large dependency tree out of the app and out of `npm audit`.
@@ -120,7 +121,6 @@ One GitHub Actions workflow, [`ci.yml`](.github/workflows/ci.yml), runs on every
 - A newer push to a pull request cancels the outdated run; runs on `main` always finish.
 - Previews are production builds that use the development Supabase project (`--configuration production,preview`), so a pull request never touches production data.
 - The end-to-end tests use a throwaway local Supabase, so they need no secrets and never touch the cloud projects.
-- A database job joins the pipeline with the first migration (PR 6).
 
 ## Repository security
 
@@ -202,6 +202,7 @@ Requires [Docker](https://docs.docker.com/get-started/get-docker/). The Supabase
 npm run db:start   # Postgres, Auth, API and Studio (http://localhost:54323)
 npm run db:status  # local URLs and keys
 npm run db:reset   # recreate the database from migrations and seed
+npm run db:lint    # Supabase checks on functions, security and performance
 npm run db:test    # pgTAP tests
 npm run db:types   # regenerate the TypeScript types after a migration
 npm run db:stop    # stop the containers, data is kept
