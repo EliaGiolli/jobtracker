@@ -81,13 +81,13 @@ Rules for every commit: `npm run format:check`, `npm run lint`, `npm run test:ci
 
 ### PR 6: jobs schema with row level security
 
-- [ ] `feat(db): add jobs table with enums, constraints and indexes`
-- [ ] `feat(db): add RLS policies for jobs`
-- [ ] `test(db): add pgTAP tests for jobs RLS` 🧪
-- [ ] `feat(db): add local seed with demo users and jobs`
-- [ ] `chore(types): generate database types`
-- [ ] `ci: add database job`
-- [ ] `ci: apply migrations to dev and prod on main`
+- [x] `feat(db): add jobs table with enums, constraints and indexes`
+- [x] `feat(db): add RLS policies for jobs`
+- [x] `test(db): add pgTAP tests for jobs RLS` 🧪
+- [x] `feat(db): add local seed with demo users and jobs`
+- [x] `chore(types): generate database types`
+- [x] `ci: add database job`
+- [x] `ci: apply migrations to dev and prod on main`
 
 **Done when** the `database` job is green and migrations reach production on merge.
 
