@@ -11,6 +11,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/pages/login-page').then((m) => m.LoginPage),
   },
   {
+    path: 'register',
+    title: 'Create an account | JobTracker',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/auth/pages/register-page').then((m) => m.RegisterPage),
+  },
+  {
     path: 'dashboard',
     title: 'Dashboard | JobTracker',
     canActivate: [authGuard],

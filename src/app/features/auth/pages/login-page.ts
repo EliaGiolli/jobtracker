@@ -3,15 +3,25 @@ import { email, form, FormField, FormRoot, required } from '@angular/forms/signa
 import { MatButton } from '@angular/material/button';
 import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthStore } from '../../../core/auth/auth.store';
 import { PageHeader } from '../../../shared/ui/page-header/page-header';
 
 @Component({
   selector: 'app-login-page',
-  imports: [FormField, FormRoot, MatButton, MatError, MatFormField, MatInput, MatLabel, PageHeader],
+  imports: [
+    FormField,
+    FormRoot,
+    MatButton,
+    MatError,
+    MatFormField,
+    MatInput,
+    MatLabel,
+    PageHeader,
+    RouterLink,
+  ],
   templateUrl: './login-page.html',
-  styleUrl: './login-page.scss',
+  styleUrl: './auth-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage {
