@@ -21,8 +21,8 @@ import { MatButton } from '@angular/material/button';
 import { MatError, MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
-import { AuthStore } from '../../../core/auth/auth.store';
-import { PageHeader } from '../../../shared/ui/page-header/page-header';
+import { AuthStore } from '../../../../core/auth/auth.store';
+import { PageHeader } from '../../../../shared/ui/page-header/page-header';
 
 // Keep in sync with `minimum_password_length` in supabase/config.jsonc and in the cloud projects.
 const MIN_PASSWORD_LENGTH = 8;
@@ -42,7 +42,7 @@ const MIN_PASSWORD_LENGTH = 8;
     RouterLink,
   ],
   templateUrl: './register-page.html',
-  styleUrl: './auth-page.scss',
+  styleUrl: '../auth-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RegisterPage {

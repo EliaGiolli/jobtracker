@@ -8,8 +8,8 @@ import { MatInputHarness } from '@angular/material/input/testing';
 import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { of } from 'rxjs';
-import { AuthApi } from '../../../core/auth/auth.api';
-import { AppError } from '../../../core/errors/app-error';
+import { AuthApi } from '../../../../core/auth/auth.api';
+import { AppError } from '../../../../core/errors/app-error';
 import { RegisterPage } from './register-page';
 
 @Component({ template: '', changeDetection: ChangeDetectionStrategy.OnPush })
