@@ -7,7 +7,6 @@ updates:
     commit-message:
       prefix: build
       include: scope
-    # A dependency joins the first group it matches, so "tooling" stays last.
     groups:
       angular:
         patterns: ['@angular/*', '@angular-devkit/*']
@@ -18,8 +17,20 @@ updates:
         patterns: ['@ngrx/*', '@angular-architects/ngrx-toolkit']
       supabase:
         patterns: ['@supabase/*', 'supabase']
+      # The packages of the other groups are excluded by name: the order of the groups was not enough.
+      # @angular/compiler-cli ended up here, away from @angular/compiler, and npm refuses to install
+      # the two with different versions.
       tooling:
         dependency-type: development
+        exclude-patterns:
+          - '@angular/*'
+          - '@angular-devkit/*'
+          - 'angular-eslint'
+          - '@angular-eslint/*'
+          - '@ngrx/*'
+          - '@angular-architects/ngrx-toolkit'
+          - '@supabase/*'
+          - 'supabase'
     ignore:
       # Angular majors need the code migrations run by `ng update`.
       - dependency-name: '@angular/*'
