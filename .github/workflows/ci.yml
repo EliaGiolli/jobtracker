@@ -8,10 +8,13 @@ on:
 permissions:
   contents: read
 
-# A new push cancels the outdated run of a pull request. Runs on main always finish.
+# A new push cancels the outdated run of a pull request. Runs on main wait for each other and are
+# never skipped: by default GitHub keeps only the latest one waiting, so the migrations of a merge
+# could reach production before the site of the merge that came before it.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  queue: ${{ github.event_name == 'pull_request' && 'single' || 'max' }}
 
 jobs:
   quality:

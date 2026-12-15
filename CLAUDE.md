@@ -134,7 +134,7 @@ Every form uses **Signal Forms** (`@angular/forms/signals`), which Material supp
 - **Never** use the `service_role` key in the frontend.
 - The CLI is v3: commands target the **local** stack by default, and the config is `supabase/config.jsonc` (not `config.toml`).
 - Schema changes only through migration files in `supabase/migrations` (`supabase migration new`). No changes through the dashboard. After a merge the CI applies them to dev, then to prod, then deploys the site.
-- Migrations must stay compatible with the frontend already deployed (expand, deploy, contract). Never ship a destructive migration together with the code that requires it.
+- Migrations must stay compatible with the frontend already deployed (expand, deploy, contract). Never ship a destructive migration together with the code that requires it, and merge it only when the site that stopped using the old schema is already live (the last `deploy` on `main` is green).
 - Secrets live in `.env` (gitignored): only CLI secrets such as `SUPABASE_ACCESS_TOKEN`. The Supabase URL and public key live in `environment*.ts`. Do not read `.env*`.
 - Never run `supabase db push`, `supabase link`, or anything with `--remote` (or the deprecated `--linked`, `--project-ref`, `--db-url`). The `supabase` MCP server in `.mcp.json` is read-only and points to the **dev** project only.
 
