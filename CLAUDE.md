@@ -83,13 +83,14 @@ Reuse what already exists before writing something new:
 - `core/theme/theme.store.ts`: `ThemeStore` (`system | light | dark`), persisted, writes `color-scheme` on `<html>`.
 - `core/supabase/supabase-client.ts`: `SUPABASE_CLIENT` token. `*.api.ts` services use `inject(SUPABASE_CLIENT)`; tests provide a fake.
 - `core/auth/auth.store.ts`: `AuthStore` has `user`, `isAuthenticated`, `signIn`, `signUp`, `signOut` and the request status. Before `isSessionRestored` is true, `user` is null only because it is not known yet. `AuthApi` (`auth.api.ts`) is used only by this store.
-- `core/auth/auth.guards.ts`: `authGuard` for pages that need a user (redirects to `/login?returnUrl=…`), `guestGuard` for login and register (redirects to `/dashboard`). Both wait for the saved session.
+- `core/auth/auth.guards.ts`: `authGuard` for pages that need a user (redirects to `/login?returnUrl=…`), `guestGuard` for the home page, login and register (redirects to `/dashboard`). Both wait for the saved session.
 - `core/errors/app-error.ts`: `toAppError(error)` turns any Supabase error into an `AppError` (`kind` for code, `message` safe to show). In `*.api.ts`: `if (error) throw toAppError(error);`.
 - `core/errors/notifier.ts`: `Notifier` shows snackbars: `success(message)` closes by itself, `error(message)` stays until dismissed. `GlobalErrorHandler` sends it every uncaught error; handle expected errors where they happen.
 - `core/layout/`: `Shell` (toolbar, theme menu, responsive sidenav), `UserMenu` (email, sign out) and `NotFoundPage`. The shell shows navigation and user menu only to signed-in users, and opens `/login` when the session ends. New top-level pages need a route in `app.routes.ts` and, if they belong in the menu, an entry in `NAV_ITEMS` in `shell/shell.ts`.
 
 - Something used by one feature stays in that feature; move it to `shared/` when a second feature uses it.
 - Create folders only when they contain something.
+- Every page and component has its own folder with all the files that belong only to it (`auth/pages/login/`, `core/layout/shell/`). What siblings share stays in the parent folder. A feature with UI only, like `landing/`, holds the component folders directly, without `pages/` and `components/`.
 - No `interceptors/` (supabase-js uses `fetch`, not `HttpClient`). One `utils/` folder, no `helpers/`.
 - Signal Store has no root store: each store is an injectable service. `providedIn: 'root'` for global stores, component or route `providers` for local ones. Every store uses `withDevtools('name')`.
 - File names follow the Angular 22 CLI (no `.component` suffix: `bar-baz.ts`, `bar-baz.html`). Stores are `*.store.ts`, apis are `*.api.ts`.

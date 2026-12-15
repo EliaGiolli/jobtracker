@@ -3,7 +3,14 @@ import { authGuard, guestGuard } from './core/auth/auth.guards';
 
 // Every page is lazy loaded, so its code is downloaded only when the route is visited.
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+  {
+    path: '',
+    pathMatch: 'full',
+    title: 'JobTracker | Keep every job application in one place',
+    canActivate: [guestGuard],
+    loadComponent: () =>
+      import('./features/landing/landing-page/landing-page').then((m) => m.LandingPage),
+  },
   {
     path: 'login',
     title: 'Sign in | JobTracker',

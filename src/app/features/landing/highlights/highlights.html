@@ -1,0 +1,9 @@
+<ul class="list">
+  @for (highlight of highlights; track highlight.heading) {
+    <li class="card">
+      <mat-icon class="icon">{{ highlight.icon }}</mat-icon>
+      <h2 class="heading">{{ highlight.heading }}</h2>
+      <p class="text">{{ highlight.text }}</p>
+    </li>
+  }
+</ul>
