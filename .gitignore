@@ -54,3 +54,6 @@ Thumbs.db
 
 # Playwright MCP output (snapshots and screenshots)
 .playwright-mcp/
+
+# Personal notes
+doubts/
