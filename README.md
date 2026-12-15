@@ -205,3 +205,8 @@ npm run db:reset   # recreate the database from migrations and seed
 npm run db:test    # pgTAP tests
 npm run db:stop    # stop the containers, data is kept
 ```
+
+The seed ([`supabase/seed.sql`](supabase/seed.sql)) creates two demo users with made-up jobs, on the local database only. The password is `password123` for both:
+
+- `alice@example.com` has jobs in every status, work mode and source.
+- `bob@example.com` has two jobs, to check that users cannot see each other's data.
