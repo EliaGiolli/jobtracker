@@ -1,4 +1,4 @@
-// Production build: the deployed site and the pull request previews.
+// Production build: the deployed site.
 // These values ship in the browser bundle, so only public ones belong here: row level security
 // protects the data. Never add a Supabase secret key.
 export const environment = {

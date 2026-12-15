@@ -113,6 +113,7 @@ One GitHub Actions workflow, [`ci.yml`](.github/workflows/ci.yml), runs on every
 - **The Vercel CLI is not a project dependency.** The deploy jobs install a pinned version, which keeps its large dependency tree out of the app and out of `npm audit`.
 - Node.js comes from [`.nvmrc`](.nvmrc), the same version for local work and CI.
 - A newer push to a pull request cancels the outdated run; runs on `main` always finish.
+- Previews are production builds that use the development Supabase project (`--configuration production,preview`), so a pull request never touches production data.
 - The end-to-end tests use a throwaway local Supabase, so they need no secrets and never touch the cloud projects.
 - A database job joins the pipeline with the first migration (PR 6).
 

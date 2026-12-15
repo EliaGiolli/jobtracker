@@ -68,8 +68,8 @@ src/app/
               auth/, theme/, errors/, supabase/, layout/
   shared/     reusable, no domain logic: store/, ui/, pipes/, utils/, directives/
   features/   one folder per feature; inside, split by type (data/, store/, pages/, components/)
-src/environments/  Supabase URL and publishable key: environment.ts (production build and previews),
-              environment.development.ts (`ng serve`, `ng test`), environment.e2e.ts (local Supabase)
+src/environments/  Supabase URL and publishable key: environment.ts (production build),
+              environment.development.ts (`ng serve`, `ng test`, pull request previews), environment.e2e.ts (local Supabase)
 e2e/          Playwright tests: one `*.spec.ts` per flow
 src/styles/   Sass partials, on the include path (`@use 'breakpoints'`): _theme-colors (generated
               palettes, do not edit), _layout (spacing), _breakpoints, _color-tokens
