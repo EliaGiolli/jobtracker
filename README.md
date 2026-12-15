@@ -203,6 +203,7 @@ npm run db:start   # Postgres, Auth, API and Studio (http://localhost:54323)
 npm run db:status  # local URLs and keys
 npm run db:reset   # recreate the database from migrations and seed
 npm run db:test    # pgTAP tests
+npm run db:types   # regenerate the TypeScript types after a migration
 npm run db:stop    # stop the containers, data is kept
 ```
 
