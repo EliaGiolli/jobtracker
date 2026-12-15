@@ -64,16 +64,16 @@ Rules for every commit: `npm run format:check`, `npm run lint`, `npm run test:ci
 
 ### PR 5: authentication
 
-- [ ] `docs: record forms approach in CLAUDE.md`
-- [ ] `feat(auth): add auth api service`
-- [ ] `feat(auth): add AuthStore` 🧪
-- [ ] `feat(auth): add auth and guest guards` 🧪
-- [ ] `feat(auth): add login page`
-- [ ] `feat(auth): add register page`
-- [ ] `feat(layout): add user menu with sign out`
-- [ ] `feat(landing): add public landing page`
-- [ ] `test(e2e): add Playwright setup and auth flow`
-- [ ] `ci: add e2e job with local Supabase`
+- [x] `docs: record forms approach in CLAUDE.md`
+- [x] `feat(auth): add auth api service`
+- [x] `feat(auth): add AuthStore` 🧪
+- [x] `feat(auth): add auth and guest guards` 🧪
+- [x] `feat(auth): add login page`
+- [x] `feat(auth): add register page`
+- [x] `feat(layout): add user menu with sign out`
+- [x] `feat(landing): add public landing page`
+- [x] `test(e2e): add Playwright setup and auth flow`
+- [x] `ci: add e2e job with local Supabase`
 
 **Done when** an anonymous user cannot reach `/jobs`, the session survives a refresh, and the `e2e` job is green.
 
