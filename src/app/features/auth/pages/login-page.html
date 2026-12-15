@@ -1,0 +1,32 @@
+<app-page-header heading="Sign in" description="Welcome back to JobTracker" />
+
+<form class="form" [formRoot]="loginForm">
+  <mat-form-field>
+    <mat-label>Email</mat-label>
+    <input matInput type="email" autocomplete="email" [formField]="loginForm.email" />
+    @for (error of loginForm.email().errors(); track error.kind) {
+      <mat-error>{{ error.message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Password</mat-label>
+    <input
+      matInput
+      type="password"
+      autocomplete="current-password"
+      [formField]="loginForm.password"
+    />
+    @for (error of loginForm.password().errors(); track error.kind) {
+      <mat-error>{{ error.message }}</mat-error>
+    }
+  </mat-form-field>
+
+  @for (error of loginForm().errors(); track error.kind) {
+    <p class="form-error" role="alert">{{ error.message }}</p>
+  }
+
+  <button matButton="filled" type="submit">
+    {{ loginForm().submitting() ? 'Signing in…' : 'Sign in' }}
+  </button>
+</form>

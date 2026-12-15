@@ -1,17 +1,26 @@
 import { Routes } from '@angular/router';
+import { authGuard, guestGuard } from './core/auth/auth.guards';
 
 // Every page is lazy loaded, so its code is downloaded only when the route is visited.
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
   {
+    path: 'login',
+    title: 'Sign in | JobTracker',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/auth/pages/login-page').then((m) => m.LoginPage),
+  },
+  {
     path: 'dashboard',
     title: 'Dashboard | JobTracker',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/dashboard/pages/dashboard-page').then((m) => m.DashboardPage),
   },
   {
     path: 'jobs',
     title: 'Jobs | JobTracker',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/jobs/pages/jobs-page').then((m) => m.JobsPage),
   },
   {
