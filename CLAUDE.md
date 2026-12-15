@@ -82,6 +82,7 @@ Reuse what already exists before writing something new:
 - `shared/ui/`: `app-page-header` (h1 + description + actions slot), `app-empty-state` (icon, heading, message, action slot), `app-skeleton` (loading lines, `aria-hidden`).
 - `core/theme/theme.store.ts`: `ThemeStore` (`system | light | dark`), persisted, writes `color-scheme` on `<html>`.
 - `core/supabase/supabase-client.ts`: `SUPABASE_CLIENT` token. `*.api.ts` services use `inject(SUPABASE_CLIENT)`; tests provide a fake.
+- `core/auth/auth.store.ts`: `AuthStore` has `user`, `isAuthenticated`, `signIn`, `signUp`, `signOut` and the request status. Before `isSessionRestored` is true, `user` is null only because it is not known yet. `AuthApi` (`auth.api.ts`) is used only by this store.
 - `core/errors/app-error.ts`: `toAppError(error)` turns any Supabase error into an `AppError` (`kind` for code, `message` safe to show). In `*.api.ts`: `if (error) throw toAppError(error);`.
 - `core/errors/notifier.ts`: `Notifier` shows snackbars: `success(message)` closes by itself, `error(message)` stays until dismissed. `GlobalErrorHandler` sends it every uncaught error; handle expected errors where they happen.
 - `core/layout/`: `Shell` (toolbar, theme menu, responsive sidenav) and `NotFoundPage`. New top-level pages need a route in `app.routes.ts` and, if they belong in the menu, an entry in `NAV_ITEMS` in `shell.ts`.
