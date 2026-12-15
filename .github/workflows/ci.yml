@@ -81,7 +81,10 @@ jobs:
           cache: npm
       - run: npm install --global "vercel@$VERCEL_CLI_VERSION"
       - run: vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
+      # Read by the build command in vercel.json: previews use the dev Supabase project.
       - run: vercel build --token="$VERCEL_TOKEN"
+        env:
+          NG_CONFIGURATION: production,preview
       - id: deploy
         run: |
           output=$(vercel deploy --prebuilt --token="$VERCEL_TOKEN")

@@ -1,4 +1,5 @@
-// Replaces environment.ts in the development configuration (`ng serve` and `ng test`).
+// The dev project. Replaces environment.ts in the development configuration (`ng serve`, `ng test`)
+// and in the preview one (pull request previews), so only the deployed site uses production data.
 export const environment = {
   production: false,
   supabaseUrl: 'https://vmvvxywawjquoflbonvw.supabase.co',
