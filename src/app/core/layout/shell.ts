@@ -1,5 +1,12 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -8,9 +15,11 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
 import { MatToolbar } from '@angular/material/toolbar';
 import { MatTooltip } from '@angular/material/tooltip';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { map } from 'rxjs';
+import { AuthStore } from '../auth/auth.store';
 import { Theme, ThemeStore } from '../theme/theme.store';
+import { UserMenu } from './user-menu';
 
 // Keep in sync with `expanded` in src/styles/_breakpoints.scss (Material 3 window size classes).
 const EXPANDED_WINDOW = '(min-width: 840px)';
@@ -36,6 +45,7 @@ const THEME_OPTIONS: Record<Theme, { label: string; icon: string }> = {
  * App frame: top app bar, navigation drawer and the main content area (projected).
  * On expanded windows the drawer stays open beside the content; on smaller ones it is a
  * modal drawer opened from the menu button.
+ * Visitors who are not signed in see no navigation: every page in it needs a user.
  */
 @Component({
   selector: 'app-shell',
@@ -56,6 +66,7 @@ const THEME_OPTIONS: Record<Theme, { label: string; icon: string }> = {
     MatTooltip,
     RouterLink,
     RouterLinkActive,
+    UserMenu,
   ],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
@@ -63,7 +74,12 @@ const THEME_OPTIONS: Record<Theme, { label: string; icon: string }> = {
 })
 export class Shell {
   private readonly breakpointObserver = inject(BreakpointObserver);
+  private readonly router = inject(Router);
   protected readonly themeStore = inject(ThemeStore);
+  protected readonly isAuthenticated = inject(AuthStore).isAuthenticated;
+
+  /** Undefined while nobody is signed in. */
+  protected readonly sidenav = viewChild(MatSidenav);
 
   protected readonly navItems = NAV_ITEMS;
   protected readonly themes: readonly Theme[] = ['system', 'light', 'dark'];
@@ -76,10 +92,23 @@ export class Shell {
     { initialValue: this.breakpointObserver.isMatched(EXPANDED_WINDOW) },
   );
 
+  constructor() {
+    // Guards run only on navigation, so they miss a session that ends while a page is open: the
+    // user signs out, here or in another tab, or the session expires.
+    let wasAuthenticated = false;
+    effect(() => {
+      const isAuthenticated = this.isAuthenticated();
+      if (wasAuthenticated && !isAuthenticated) {
+        void this.router.navigateByUrl('/login');
+      }
+      wasAuthenticated = isAuthenticated;
+    });
+  }
+
   // The modal drawer covers the page, so it closes after a link is chosen.
-  protected closeIfModal(sidenav: MatSidenav): void {
+  protected closeIfModal(): void {
     if (!this.isExpanded()) {
-      void sidenav.close();
+      void this.sidenav()?.close();
     }
   }
 }
