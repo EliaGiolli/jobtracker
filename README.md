@@ -318,7 +318,7 @@ flowchart LR
 - **Previews never touch production data.** They are production builds that use the development Supabase project.
 - **Tests need no secrets:** they use a throwaway Supabase inside the runner.
 - **The Vercel CLI is not a project dependency.** The deploy jobs install a pinned version, which keeps its large dependency tree out of the app and out of `npm audit`.
-- A newer push to a pull request cancels the outdated run; runs on `main` always finish.
+- A newer push to a pull request cancels the outdated run; runs on `main` wait for each other and are never skipped.
 
 ## 🔒 Security
 
@@ -346,14 +346,14 @@ I build this with [Claude Code](https://claude.com/claude-code), with a human in
 
 One pull request per milestone step, one commit per task. The full checklist is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
-| Milestone                            | Pull requests                                                                                                                                | Status              |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| **0. Foundations**                   | 1. Tooling and Claude Code setup<br>2. CI pipeline and repository rules<br>3. Material theme and app shell                                   | ✅ Done             |
-| **1. Authentication**                | 4. Supabase foundation<br>5. Authentication                                                                                                  | ✅ Done             |
-| **2. Job postings**                  | 6. Jobs schema with row level security<br>7. Jobs data layer and store<br>8. Jobs pages: list, detail, create, edit, delete                  | 🚧 PR 6 in progress |
-| **3. Status, favorites, categories** | 9. Status changes and favorites, with optimistic updates<br>10. Categories schema<br>11. Categories store and management<br>12. Tags on jobs | 📅 Planned          |
-| **4. Filters and dashboard**         | 13. URL-driven filters<br>14. Filter bar<br>15. Dashboard                                                                                    | 📅 Planned          |
-| **5. Portfolio polish**              | 16. Responsive and accessibility pass, coverage, demo account, final README                                                                  | 📅 Planned          |
+| Milestone                            | Pull requests                                                                                                                                | Status                  |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| **0. Foundations**                   | 1. Tooling and Claude Code setup<br>2. CI pipeline and repository rules<br>3. Material theme and app shell                                   | ✅ Done                 |
+| **1. Authentication**                | 4. Supabase foundation<br>5. Authentication                                                                                                  | ✅ Done                 |
+| **2. Job postings**                  | 6. Jobs schema with row level security<br>7. Jobs data layer and store<br>8. Jobs pages: list, detail, create, edit, delete                  | 🚧 PR 6 done, PR 7 next |
+| **3. Status, favorites, categories** | 9. Status changes and favorites, with optimistic updates<br>10. Categories schema<br>11. Categories store and management<br>12. Tags on jobs | 📅 Planned              |
+| **4. Filters and dashboard**         | 13. URL-driven filters<br>14. Filter bar<br>15. Dashboard                                                                                    | 📅 Planned              |
+| **5. Portfolio polish**              | 16. Responsive and accessibility pass, coverage, demo account, final README                                                                  | 📅 Planned              |
 
 After the MVP: interview stages with a timeline, saved searches, an admin role, a Kanban board, charts, password reset and OAuth.
 

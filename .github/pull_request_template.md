@@ -25,6 +25,7 @@ Tick what applies and delete the sections that do not.
 
 - [ ] Schema changes are migration files in `supabase/migrations`
 - [ ] The migration is compatible with the frontend already deployed
+- [ ] If it removes or renames something: the site that stopped using it is already live
 - [ ] New tables have RLS enabled, with tests
 
 ## Screenshots
