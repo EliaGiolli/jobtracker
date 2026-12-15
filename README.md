@@ -232,7 +232,7 @@ Email and password, through Supabase Auth.
 
 ## 🐘 Database
 
-Postgres on Supabase. The schema lives in SQL migrations ([`supabase/migrations`](supabase/migrations)), never in manual changes from the dashboard.
+Postgres on Supabase. The schema lives in SQL migrations ([`supabase/migrations`](supabase/migrations)), applied to the cloud by the [pipeline](#-cicd) and never changed by hand from the dashboard.
 
 ```mermaid
 erDiagram
@@ -297,20 +297,24 @@ flowchart LR
   Change --> database
   Change --> e2e
   quality -- "pull request" --> preview[Vercel preview]
-  quality -- "push to main" --> deploy[Production deploy]
-  database -- "push to main" --> deploy
-  e2e -- "push to main" --> deploy
+  quality -- "push to main" --> dev[Migrate development]
+  database -- "push to main" --> dev
+  e2e -- "push to main" --> dev
+  dev --> prod[Migrate production] --> deploy[Deploy the site]
 ```
 
-| Job        | What it does                                                                                                                                 |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `quality`  | Format check, lint, unit tests with coverage, production build, `npm audit` (high and above)                                                 |
-| `database` | Applies every migration from zero on a local Supabase, then runs `db:lint`, the pgTAP tests and a check that the generated types are current |
-| `e2e`      | Starts Supabase in the runner and runs the Playwright tests; keeps the report when they fail                                                 |
-| `preview`  | On pull requests from this repository: deploys a Vercel preview and comments the link                                                        |
-| `deploy`   | On `main`, only after the three checks pass: deploys to production on Vercel                                                                 |
+| Job                   | What it does                                                                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `quality`             | Format check, lint, unit tests with coverage, production build, `npm audit` (high and above)                                                 |
+| `database`            | Applies every migration from zero on a local Supabase, then runs `db:lint`, the pgTAP tests and a check that the generated types are current |
+| `e2e`                 | Starts Supabase in the runner and runs the Playwright tests; keeps the report when they fail                                                 |
+| `preview`             | On pull requests from this repository: deploys a Vercel preview and comments the link                                                        |
+| `migrate-development` | On `main`, only after the three checks pass: applies the new migrations to the development database                                          |
+| `migrate-production`  | Then the same on the production database                                                                                                     |
+| `deploy`              | Last, deploys the site to production on Vercel                                                                                               |
 
 - **Only the pipeline deploys.** Vercel's own Git deployments are turned off in [`vercel.json`](vercel.json), so code that fails the checks never goes live.
+- **The database goes first.** New migrations reach development, then production, then the site that needs them goes live. If one fails, everything after it stops and the current site stays online. Every migration is compatible with the version already deployed.
 - **Previews never touch production data.** They are production builds that use the development Supabase project.
 - **Tests need no secrets:** they use a throwaway Supabase inside the runner.
 - **The Vercel CLI is not a project dependency.** The deploy jobs install a pinned version, which keeps its large dependency tree out of the app and out of `npm audit`.
@@ -323,7 +327,7 @@ The repository is public, so the rules are written down here:
 - **Row level security on every table.** The Supabase public key ships in the browser bundle by design, and grants nothing by itself. The `service_role` key is never used in the frontend.
 - **Protected `main`.** A ruleset requires a pull request and a green `quality` check before merging, allows only rebase merges (linear history, one commit per roadmap task), and blocks force pushes and branch deletion. Nobody can bypass it, the owner included.
 - **Least-privilege workflows.** The workflow token is read-only by default; only the `preview` job may write, to comment on pull requests.
-- **Secrets stay out of the code.** The Vercel token and project IDs live in GitHub Actions secrets. Pull requests from forks and from Dependabot do not receive them, so their preview job is skipped. Local `.env` files are gitignored.
+- **Secrets stay out of the code.** The Vercel and Supabase tokens live in GitHub Actions secrets. Each Supabase token reaches one project only, with the few permissions that migrations need, and there are no database passwords to store. Pull requests from forks and from Dependabot do not receive them, so their preview job is skipped. Local `.env` files are gitignored.
 - **Secret scanning with push protection.** GitHub blocks a push that contains a known token format.
 - **CodeQL** scans the TypeScript code and the workflows on every pull request, on `main` and once a week.
 - **Dependabot** ([`dependabot.yml`](.github/dependabot.yml)) opens grouped update pull requests: npm weekly, GitHub Actions monthly. Angular majors are done by hand with `ng update`, which also runs the code migrations.
