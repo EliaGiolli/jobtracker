@@ -35,6 +35,28 @@ jobs:
           path: coverage/
           if-no-files-found: error
 
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # The runner starts empty, so this also applies every migration from zero and loads the seed.
+      - run: npm run db:start -- --exclude studio,postgres-meta,mailpit
+      - run: npm run db:lint
+      - run: npm run db:test
+      - name: Check that the generated types are up to date
+        run: |
+          npm run db:types
+          if ! git diff --exit-code -- src/app/core/supabase/database.types.ts; then
+            echo "::error::database.types.ts does not match the migrations. Run npm run db:types and commit the file."
+            exit 1
+          fi
+
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -105,7 +127,7 @@ jobs:
           --body "Preview: $PREVIEW_URL (commit $COMMIT_SHA)"
 
   deploy:
-    needs: [quality, e2e]
+    needs: [quality, database, e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10

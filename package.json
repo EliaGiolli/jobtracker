@@ -16,6 +16,7 @@
     "db:stop": "supabase stop",
     "db:status": "supabase status",
     "db:reset": "supabase db reset",
+    "db:lint": "supabase db lint --schema public --fail-on warning && supabase db advisors --fail-on warn",
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --schema public > src/app/core/supabase/database.types.ts && prettier --write src/app/core/supabase/database.types.ts"
   },

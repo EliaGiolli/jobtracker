@@ -39,6 +39,7 @@ The app runs **in the browser only**: no SSR, no hydration.
 | `npm run db:stop`      | Stop the stack, data is kept                          |
 | `npm run db:status`    | Local URLs and keys                                   |
 | `npm run db:reset`     | Recreate the local database from migrations and seed  |
+| `npm run db:lint`      | Supabase checks: functions, security, performance     |
 | `npm run db:test`      | pgTAP tests in `supabase/tests`                       |
 | `npm run db:types`     | Regenerate `database.types.ts` from the database      |
 
