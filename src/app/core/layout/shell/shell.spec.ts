@@ -4,7 +4,7 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { MatMenuHarness } from '@angular/material/menu/testing';
 import { provideRouter, Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
-import { AuthApi, AuthUser } from '../auth/auth.api';
+import { AuthApi, AuthUser } from '../../auth/auth.api';
 import { Shell } from './shell';
 
 const USER: AuthUser = { id: 'user-1', email: 'ada@example.com' };

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
-import { PageHeader } from '../../shared/ui/page-header/page-header';
+import { PageHeader } from '../../../shared/ui/page-header/page-header';
 
 // Shown for any URL that matches no route (the `**` route).
 @Component({

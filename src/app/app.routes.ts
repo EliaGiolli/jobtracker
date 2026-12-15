@@ -33,6 +33,7 @@ export const routes: Routes = [
   {
     path: '**',
     title: 'Page not found | JobTracker',
-    loadComponent: () => import('./core/layout/not-found-page').then((m) => m.NotFoundPage),
+    loadComponent: () =>
+      import('./core/layout/not-found/not-found-page').then((m) => m.NotFoundPage),
   },
 ];

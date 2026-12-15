@@ -3,7 +3,7 @@ import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatTooltip } from '@angular/material/tooltip';
-import { AuthStore } from '../auth/auth.store';
+import { AuthStore } from '../../auth/auth.store';
 
 /** Shows who is signed in and lets them sign out. The shell then opens the login page. */
 @Component({
