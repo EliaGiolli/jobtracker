@@ -19,7 +19,7 @@ export const authGuard: CanActivateFn = (_route, state) => {
   );
 };
 
-/** For login and register: users who are already signed in go to the dashboard. */
+/** For the home page, login and register: users who are already signed in go to the dashboard. */
 export const guestGuard: CanActivateFn = () => {
   const router = inject(Router);
   return whenSessionRestored(
