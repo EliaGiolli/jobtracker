@@ -21,7 +21,6 @@ Users save job postings, track their status, mark favorites, and filter them wit
 | Tests     | Vitest through the built-in Angular `unit-test` builder; one Playwright flow                  |
 | Deploy    | Vercel (static SPA), driven from GitHub Actions                                               |
 
-Not installed yet: Playwright. It arrives in a later PR (see `docs/ROADMAP.md`).
 The app runs **in the browser only**: no SSR, no hydration.
 
 ## Commands
@@ -35,6 +34,7 @@ The app runs **in the browser only**: no SSR, no hydration.
 | `npm run format:check` | Prettier check (used in CI)                           |
 | `npm test`             | Vitest in watch mode (`ng test`)                      |
 | `npm run test:ci`      | Single run with v8 coverage (`text-summary` + `lcov`) |
+| `npm run e2e`          | Playwright tests (needs the local Supabase stack)     |
 | `npm run db:start`     | Local Supabase stack (needs Docker running)           |
 | `npm run db:stop`      | Stop the stack, data is kept                          |
 | `npm run db:status`    | Local URLs and keys                                   |
@@ -69,7 +69,8 @@ src/app/
   shared/     reusable, no domain logic: store/, ui/, pipes/, utils/, directives/
   features/   one folder per feature; inside, split by type (data/, store/, pages/, components/)
 src/environments/  Supabase URL and publishable key: environment.ts (production build and previews),
-              environment.development.ts (`ng serve`, `ng test`)
+              environment.development.ts (`ng serve`, `ng test`), environment.e2e.ts (local Supabase)
+e2e/          Playwright tests: one `*.spec.ts` per flow
 src/styles/   Sass partials, on the include path (`@use 'breakpoints'`): _theme-colors (generated
               palettes, do not edit), _layout (spacing), _breakpoints, _color-tokens
 src/styles.scss  the only place that includes `mat.theme`
@@ -124,6 +125,7 @@ Every form uses **Signal Forms** (`@angular/forms/signals`), which Material supp
 
 - When a task creates an important file (store, store feature, utility, guard, component with logic), the same commit adds a `*.spec.ts` with 2–4 tests on the main behavior.
 - Coverage thresholds are raised only in the polish PR.
+- End-to-end tests run against **local** Supabase only, on port 4300 with the `e2e` build configuration. Find elements by role and label, and create new data with unique names: the database keeps what earlier runs left.
 
 ## Supabase rules
 

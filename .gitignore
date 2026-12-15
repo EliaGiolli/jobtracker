@@ -52,6 +52,10 @@ Thumbs.db
 !.env.example
 .claude/settings.local.json
 
+# Playwright test results
+/test-results/
+/playwright-report/
+
 # Playwright MCP output (snapshots and screenshots)
 .playwright-mcp/
 
