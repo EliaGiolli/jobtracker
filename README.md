@@ -176,6 +176,16 @@ Run a single spec:
 npx ng test --no-watch --include=src/app/app.spec.ts
 ```
 
+### End-to-end tests
+
+Playwright opens the app in a real browser, against the local Supabase stack (next section).
+
+```bash
+npx playwright install chromium   # only the first time
+npm run db:start
+npm run e2e
+```
+
 ### Local database
 
 Requires [Docker](https://docs.docker.com/get-started/get-docker/). The Supabase CLI is a dev dependency, so there is nothing else to install.
