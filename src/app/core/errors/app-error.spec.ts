@@ -23,6 +23,15 @@ describe('toAppError', () => {
     expect(error.message).toBe('We cannot send emails to this address yet.');
   });
 
+  it('explains that a test domain is refused, not that the address is misspelled', () => {
+    const error = toAppError(
+      new AuthApiError('Email address is invalid', 400, 'email_address_invalid'),
+    );
+
+    expect(error.kind).toBe('validation');
+    expect(error.message).toContain('test domains like example.com do not work');
+  });
+
   it('maps a database error, which is a plain object', () => {
     const error = toAppError({
       code: '23505',
