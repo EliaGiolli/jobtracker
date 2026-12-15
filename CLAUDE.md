@@ -16,6 +16,7 @@ Users save job postings, track their status, mark favorites, and filter them wit
 | Framework | Angular 22, standalone, zoneless, OnPush, strict TypeScript, Node 24 LTS                      |
 | State     | `@ngrx/signals` (+ entities, `rxMethod`), `@angular-architects/ngrx-toolkit` (`withDevtools`) |
 | UI        | `@angular/material` + `@angular/cdk` (M3 theme); SCSS for theme and layout, no Tailwind       |
+| Forms     | Signal Forms (`@angular/forms/signals`)                                                       |
 | Backend   | Supabase: Postgres + Auth + RLS (local CLI + Docker; cloud for dev and prod)                  |
 | Tests     | Vitest through the built-in Angular `unit-test` builder; one Playwright flow                  |
 | Deploy    | Vercel (static SPA), driven from GitHub Actions                                               |
@@ -104,6 +105,17 @@ Reuse what already exists before writing something new:
 - Category colors are token names (`cat-1` … `cat-8`), never hex. Status colors are semantic and separate. Both follow Material's roles: `--app-<name>`, `--app-<name>-container`, `--app-<name>-on-container` (e.g. `--app-status-offer-container`, `--app-cat-3-on-container`), defined in `src/styles/_color-tokens.scss`.
 - Accessibility is required: every field has a label, visible focus, full keyboard support, contrast ≥ 4.5:1 in light and dark. Icon buttons need `aria-label` and `matTooltip`.
 - Conventional Commits, in English. One roadmap task = one commit. Branches are `<type>/<name>`.
+
+## Forms
+
+Every form uses **Signal Forms** (`@angular/forms/signals`), which Material supports natively. No `ReactiveFormsModule`, no `ngModel`.
+
+- The model is a `signal` with a defined value for every field (`''`, never `null` or `undefined`). `form(model, schema, { submission })` builds the form.
+- Validation rules live in the schema, each with its own `message`. The template only prints `field().errors()`; rules such as `required` set the native attribute and Material's asterisk, so never repeat them in the template.
+- Bind with `<form [formRoot]="f">` and `<input matInput [formField]="f.email" />`. Show field errors in `<mat-error>`: Material reveals them once the field is touched and links them to the input.
+- Submit through `submission.action`, which is `async`: it awaits the store method and returns the store's `error()` as `{ kind, message }`, or nothing on success. Add `fieldTree` to attach the error to one field; without it, it belongs to the form and is shown in an element with `role="alert"`.
+- `submission.onInvalid` moves focus to the first invalid field: `field().errorSummary()[0]?.fieldTree().focusBoundControl()`.
+- Do not disable the submit button when the form is invalid: submitting is what reveals the errors. A second submit while one is running is already ignored.
 
 ## Tests
 
