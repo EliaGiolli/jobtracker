@@ -60,7 +60,7 @@ git clone https://github.com/EliaGiolli/jobtracker.git
 cd jobtracker
 npm install
 npm run db:start                     # local Supabase, with the schema and demo data
-npx ng serve --configuration e2e     # http://localhost:4200, on the local database
+npm run start:local                  # http://localhost:4200, on the local database
 ```
 
 Sign in with a demo user. The password is `password123` for both, and they exist only in the local database:
@@ -74,7 +74,7 @@ Sign in with a demo user. The password is `password123` for both, and they exist
 
 | Environment     | Database                            | Used by                                                    |
 | --------------- | ----------------------------------- | ---------------------------------------------------------- |
-| **Local**       | Supabase in Docker                  | `ng serve --configuration e2e`, end-to-end tests, CI       |
+| **Local**       | Supabase in Docker                  | `npm run start:local`, end-to-end tests, CI                |
 | **Development** | Supabase cloud, development project | `npm start`, pull request previews                         |
 | **Production**  | Supabase cloud, production project  | The [live site](https://jobtracker-three-ashen.vercel.app) |
 
@@ -85,22 +85,23 @@ Sign in with a demo user. The password is `password123` for both, and they exist
 
 <br>
 
-| Command             | What it does                                                    |
-| ------------------- | --------------------------------------------------------------- |
-| `npm start`         | Dev server on the development project                           |
-| `npm run build`     | Production build                                                |
-| `npm run lint`      | ESLint, with strict TypeScript and template accessibility rules |
-| `npm run format`    | Format with Prettier (`format:check` only verifies)             |
-| `npm test`          | Vitest in watch mode                                            |
-| `npm run test:ci`   | Single run with coverage                                        |
-| `npm run e2e`       | Playwright tests, needs the local database                      |
-| `npm run db:start`  | Start Postgres, Auth, API and Studio (http://localhost:54323)   |
-| `npm run db:stop`   | Stop the containers, data is kept                               |
-| `npm run db:status` | Local URLs and keys                                             |
-| `npm run db:reset`  | Recreate the database from migrations and seed                  |
-| `npm run db:lint`   | Supabase checks on functions, security and performance          |
-| `npm run db:test`   | pgTAP tests                                                     |
-| `npm run db:types`  | Regenerate the TypeScript types after a migration               |
+| Command               | What it does                                                    |
+| --------------------- | --------------------------------------------------------------- |
+| `npm start`           | Dev server on the development project                           |
+| `npm run start:local` | Dev server on the local database, with the demo users           |
+| `npm run build`       | Production build                                                |
+| `npm run lint`        | ESLint, with strict TypeScript and template accessibility rules |
+| `npm run format`      | Format with Prettier (`format:check` only verifies)             |
+| `npm test`            | Vitest in watch mode                                            |
+| `npm run test:ci`     | Single run with coverage                                        |
+| `npm run e2e`         | Playwright tests, needs the local database                      |
+| `npm run db:start`    | Start Postgres, Auth, API and Studio (http://localhost:54323)   |
+| `npm run db:stop`     | Stop the containers, data is kept                               |
+| `npm run db:status`   | Local URLs and keys                                             |
+| `npm run db:reset`    | Recreate the database from migrations and seed                  |
+| `npm run db:lint`     | Supabase checks on functions, security and performance          |
+| `npm run db:test`     | pgTAP tests                                                     |
+| `npm run db:types`    | Regenerate the TypeScript types after a migration               |
 
 </details>
 

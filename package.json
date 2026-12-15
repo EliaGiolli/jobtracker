@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:local": "ng serve --configuration e2e",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
@@ -18,7 +19,7 @@
     "db:reset": "supabase db reset",
     "db:lint": "supabase db lint --schema public --fail-on warning && supabase db advisors --fail-on warn",
     "db:test": "supabase test db",
-    "db:types": "supabase gen types typescript --schema public > src/app/core/supabase/database.types.ts && prettier --write src/app/core/supabase/database.types.ts"
+    "db:types": "supabase gen types typescript --schema public > node_modules/.database.types.ts && node -e \"fs.copyFileSync('node_modules/.database.types.ts', 'src/app/core/supabase/database.types.ts')\" && prettier --write src/app/core/supabase/database.types.ts"
   },
   "private": true,
   "packageManager": "npm@11.20.0",
