@@ -14,6 +14,8 @@ test('a visitor registers, signs out and signs in again', async ({ page }) => {
 
   await test.step('after registering, the requested page opens', async () => {
     await page.getByRole('link', { name: 'Create an account' }).click();
+    // The login page stays visible while this one loads, and it has an email field too.
+    await expect(page.getByRole('heading', { name: 'Create an account' })).toBeVisible();
     await page.getByLabel('Email').fill(email);
     await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
     await page.getByLabel('Repeat password').fill(PASSWORD);
