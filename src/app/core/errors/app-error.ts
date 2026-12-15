@@ -47,7 +47,11 @@ const ERRORS_BY_CODE: Record<string, ErrorEntry> = {
   user_already_exists: EMAIL_TAKEN,
   email_exists: EMAIL_TAKEN,
   weak_password: ['validation', 'This password is too weak. Choose a stronger one.'],
-  email_address_invalid: ['validation', 'This email address is not valid.'],
+  // The address is well formed, but Supabase refuses example and test domains.
+  email_address_invalid: [
+    'validation',
+    'We cannot accept this email address. Use a real one: test domains like example.com do not work.',
+  ],
   // Without a custom SMTP server, Supabase writes only to the members of the project's team.
   email_address_not_authorized: ['forbidden', 'We cannot send emails to this address yet.'],
   over_request_rate_limit: ['rate-limit', 'Too many attempts. Wait a few minutes and try again.'],
