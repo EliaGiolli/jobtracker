@@ -128,8 +128,8 @@ jobs:
 
   # The migrations reach the cloud in order: development, production, then the site that needs them.
   # A failure stops everything after it. The demo data in seed.sql is never sent.
-  # SUPABASE_ACCESS_TOKEN is a different secret in each environment and reaches only its project.
-  # Only the steps that use it receive it, so the scripts of the npm packages never see it.
+  # Each environment has its own access token, which reaches only its project. Only the steps that use
+  # it receive it, so the scripts of the npm packages never see it.
   migrate-development:
     needs: [quality, database, e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -172,11 +172,11 @@ jobs:
       - name: Show the pending migrations
         run: npx supabase db push --dry-run --remote="$PROJECT_REF"
         env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN_PROD }}
       - name: Apply the pending migrations
         run: npx supabase db push --yes --remote="$PROJECT_REF"
         env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN_PROD }}
 
   deploy:
     needs: migrate-production
