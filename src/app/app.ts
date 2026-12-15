@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Shell } from './core/layout/shell';
+import { Shell } from './core/layout/shell/shell';
 
 @Component({
   imports: [RouterOutlet, Shell],

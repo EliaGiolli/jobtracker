@@ -17,9 +17,9 @@ import { MatToolbar } from '@angular/material/toolbar';
 import { MatTooltip } from '@angular/material/tooltip';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { map } from 'rxjs';
-import { AuthStore } from '../auth/auth.store';
-import { Theme, ThemeStore } from '../theme/theme.store';
-import { UserMenu } from './user-menu';
+import { AuthStore } from '../../auth/auth.store';
+import { Theme, ThemeStore } from '../../theme/theme.store';
+import { UserMenu } from '../user-menu/user-menu';
 
 // Keep in sync with `expanded` in src/styles/_breakpoints.scss (Material 3 window size classes).
 const EXPANDED_WINDOW = '(min-width: 840px)';
