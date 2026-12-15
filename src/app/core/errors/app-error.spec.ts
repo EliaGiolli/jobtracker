@@ -14,6 +14,15 @@ describe('toAppError', () => {
     expect(toAppError(error)).toBe(error);
   });
 
+  it('explains that Supabase cannot write to an address', () => {
+    const error = toAppError(
+      new AuthApiError('Email address not authorized', 400, 'email_address_not_authorized'),
+    );
+
+    expect(error.kind).toBe('forbidden');
+    expect(error.message).toBe('We cannot send emails to this address yet.');
+  });
+
   it('maps a database error, which is a plain object', () => {
     const error = toAppError({
       code: '23505',
