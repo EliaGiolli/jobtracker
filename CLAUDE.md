@@ -27,7 +27,8 @@ The app runs **in the browser only**: no SSR, no hydration.
 
 | Command                | What it does                                          |
 | ---------------------- | ----------------------------------------------------- |
-| `npm start`            | Dev server                                            |
+| `npm start`            | Dev server on the dev cloud project                   |
+| `npm run start:local`  | Dev server on the local Supabase stack (demo users)   |
 | `npm run build`        | Production build                                      |
 | `npm run lint`         | angular-eslint (strict TS + template accessibility)   |
 | `npm run format`       | Prettier write                                        |
