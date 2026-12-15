@@ -1,28 +1,20 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 import { App } from './app';
 import { routes } from './app.routes';
+import { AuthApi } from './core/auth/auth.api';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
+  it('renders the shell with the app name', async () => {
+    TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes)],
-    }).compileComponents();
-  });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    expect(fixture.componentInstance).toBeTruthy();
-  });
-
-  it('renders the shell with the app name and the main navigation', async () => {
+      providers: [provideRouter(routes), { provide: AuthApi, useValue: { user$: of(null) } }],
+    });
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('.title')?.textContent).toContain('JobTracker');
-    const links = [...compiled.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
-    expect(links).toEqual(['/dashboard', '/jobs']);
+    expect(compiled.querySelector('app-shell .title')?.textContent).toContain('JobTracker');
   });
 });

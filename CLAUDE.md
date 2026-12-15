@@ -86,7 +86,7 @@ Reuse what already exists before writing something new:
 - `core/auth/auth.guards.ts`: `authGuard` for pages that need a user (redirects to `/login?returnUrl=…`), `guestGuard` for login and register (redirects to `/dashboard`). Both wait for the saved session.
 - `core/errors/app-error.ts`: `toAppError(error)` turns any Supabase error into an `AppError` (`kind` for code, `message` safe to show). In `*.api.ts`: `if (error) throw toAppError(error);`.
 - `core/errors/notifier.ts`: `Notifier` shows snackbars: `success(message)` closes by itself, `error(message)` stays until dismissed. `GlobalErrorHandler` sends it every uncaught error; handle expected errors where they happen.
-- `core/layout/`: `Shell` (toolbar, theme menu, responsive sidenav) and `NotFoundPage`. New top-level pages need a route in `app.routes.ts` and, if they belong in the menu, an entry in `NAV_ITEMS` in `shell.ts`.
+- `core/layout/`: `Shell` (toolbar, theme menu, responsive sidenav), `UserMenu` (email, sign out) and `NotFoundPage`. The shell shows navigation and user menu only to signed-in users, and opens `/login` when the session ends. New top-level pages need a route in `app.routes.ts` and, if they belong in the menu, an entry in `NAV_ITEMS` in `shell.ts`.
 
 - Something used by one feature stays in that feature; move it to `shared/` when a second feature uses it.
 - Create folders only when they contain something.
