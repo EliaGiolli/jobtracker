@@ -33,9 +33,8 @@ export const routes: Routes = [
   },
   {
     path: 'jobs',
-    title: 'Jobs | JobTracker',
     canActivate: [authGuard],
-    loadComponent: () => import('./features/jobs/pages/jobs-page').then((m) => m.JobsPage),
+    loadChildren: () => import('./features/jobs/jobs.routes').then((m) => m.JOBS_ROUTES),
   },
   {
     path: '**',
