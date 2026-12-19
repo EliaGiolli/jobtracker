@@ -103,13 +103,13 @@ Rules for every commit: `npm run format:check`, `npm run lint`, `npm run test:ci
 
 ### PR 8: jobs CRUD pages
 
-- [ ] `feat(jobs): add job form component` 🧪
-- [ ] `feat(jobs): add create and edit pages with unsaved changes guard` 🧪
-- [ ] `feat(jobs): add status badge and job card` 🧪
-- [ ] `feat(jobs): add jobs list page with loading and empty states`
-- [ ] `feat(jobs): add job detail page with not-found handling`
-- [ ] `feat(shared): add confirm dialog and delete flow`
-- [ ] `test(e2e): add jobs CRUD flow and cross-user 404`
+- [x] `feat(jobs): add job form component` 🧪
+- [x] `feat(jobs): add create and edit pages with unsaved changes guard` 🧪
+- [x] `feat(jobs): add status badge and job card` 🧪
+- [x] `feat(jobs): add jobs list page with loading and empty states`
+- [x] `feat(jobs): add job detail page with not-found handling`
+- [x] `feat(shared): add confirm dialog and delete flow`
+- [x] `test(e2e): add jobs CRUD flow and cross-user 404`
 
 **Done when** CRUD works in production and another user's job URL returns 404.
 
