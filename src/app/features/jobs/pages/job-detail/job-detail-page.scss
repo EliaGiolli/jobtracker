@@ -1,8 +1,19 @@
+@use '@angular/material' as mat;
 @use 'breakpoints' as bp;
 
 :host {
   display: block;
   max-width: 48rem;
+}
+
+// Red like the confirm button of the dialog: this action loses data.
+.delete {
+  @include mat.button-overrides(
+    (
+      outlined-label-text-color: var(--mat-sys-error),
+      outlined-outline-color: var(--mat-sys-error),
+    )
+  );
 }
 
 .back {
