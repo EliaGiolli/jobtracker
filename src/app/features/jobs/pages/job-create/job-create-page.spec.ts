@@ -1,4 +1,3 @@
-import type { MockInstance } from 'vitest';
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
@@ -10,6 +9,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { of } from 'rxjs';
 import { AuthApi } from '../../../../core/auth/auth.api';
 import { AppError } from '../../../../core/errors/app-error';
+import { Confirmer } from '../../../../shared/ui/confirm-dialog/confirmer';
 import { Job } from '../../data/job.model';
 import { JobsApi } from '../../data/jobs.api';
 import { unsavedChangesGuard } from '../../guards/unsaved-changes.guard';
@@ -38,15 +38,16 @@ describe('JobCreatePage', () => {
   const create = vi.fn<JobsApi['create']>();
   let harness: RouterTestingHarness;
   let loader: HarnessLoader;
-  let confirm: MockInstance<Window['confirm']>;
+  const ask = vi.fn<Confirmer['ask']>();
 
   beforeEach(async () => {
     create.mockReset();
-    confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    ask.mockReset().mockResolvedValue(true);
     TestBed.configureTestingModule({
       providers: [
         { provide: AuthApi, useValue: { user$: of({ id: 'user-1', email: 'ada@example.com' }) } },
         { provide: JobsApi, useValue: { create } },
+        { provide: Confirmer, useValue: { ask } },
         provideRouter([
           { path: 'jobs/new', component: JobCreatePage, canDeactivate: [unsavedChangesGuard] },
           { path: '**', component: Page },
@@ -56,8 +57,6 @@ describe('JobCreatePage', () => {
     harness = await RouterTestingHarness.create('/jobs/new');
     loader = TestbedHarnessEnvironment.loader(harness.fixture);
   });
-
-  afterEach(() => confirm.mockRestore());
 
   async function fillAndSave(): Promise<void> {
     const [title, company] = await loader.getAllHarnesses(MatInputHarness);
@@ -75,7 +74,7 @@ describe('JobCreatePage', () => {
       expect.objectContaining({ title: 'Angular Developer', company: 'Pixel Harbor' }),
     );
     expect(TestBed.inject(Router).url).toBe('/jobs/job-1');
-    expect(confirm).not.toHaveBeenCalled();
+    expect(ask).not.toHaveBeenCalled();
   });
 
   it('stays on the page and shows why saving failed', async () => {

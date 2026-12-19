@@ -1,9 +1,11 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { of } from 'rxjs';
 import { AuthApi } from '../../../../core/auth/auth.api';
+import { Confirmer } from '../../../../shared/ui/confirm-dialog/confirmer';
 import { Job } from '../../data/job.model';
 import { JobsApi } from '../../data/jobs.api';
 import { JobDetailPage } from './job-detail-page';
@@ -35,16 +37,30 @@ const BARE_JOB: Job = {
   notes: null,
 };
 
+@Component({ template: '', changeDetection: ChangeDetectionStrategy.OnPush })
+class Page {}
+
 describe('JobDetailPage', () => {
+  const remove = vi.fn<JobsApi['delete']>();
+  const ask = vi.fn<Confirmer['ask']>();
   let harness: RouterTestingHarness;
 
   beforeEach(async () => {
+    remove.mockReset().mockResolvedValue();
+    ask.mockReset();
     TestBed.configureTestingModule({
       providers: [
         { provide: AuthApi, useValue: { user$: of({ id: 'user-1', email: 'ada@example.com' }) } },
-        { provide: JobsApi, useValue: { list: vi.fn().mockResolvedValue([JOB, BARE_JOB]) } },
+        {
+          provide: JobsApi,
+          useValue: { list: vi.fn().mockResolvedValue([JOB, BARE_JOB]), delete: remove },
+        },
+        { provide: Confirmer, useValue: { ask } },
         provideRouter(
-          [{ path: 'jobs/:id', component: JobDetailPage }],
+          [
+            { path: 'jobs', component: Page },
+            { path: 'jobs/:id', component: JobDetailPage },
+          ],
           withComponentInputBinding(),
         ),
       ],
@@ -105,5 +121,34 @@ describe('JobDetailPage', () => {
 
     expect(element.querySelector('h2')?.textContent).toBe('Job not found');
     expect(element.querySelector('.facts')).toBeNull();
+  });
+
+  function deleteButton(element: HTMLElement): HTMLButtonElement {
+    const button = element.querySelector<HTMLButtonElement>('button.delete');
+    if (!button) throw new Error('No delete button');
+    return button;
+  }
+
+  it('deletes the job once the user confirms, then opens the list', async () => {
+    ask.mockResolvedValue(true);
+    const element = await open('/jobs/job-1');
+
+    deleteButton(element).click();
+    await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe('/jobs'));
+
+    expect(ask).toHaveBeenCalledWith(expect.objectContaining({ confirmLabel: 'Delete' }));
+    expect(remove).toHaveBeenCalledExactlyOnceWith('job-1');
+  });
+
+  it('keeps the job when the user cancels', async () => {
+    ask.mockResolvedValue(false);
+    const element = await open('/jobs/job-1');
+
+    deleteButton(element).click();
+    await harness.fixture.whenStable();
+
+    expect(ask).toHaveBeenCalledOnce();
+    expect(remove).not.toHaveBeenCalled();
+    expect(TestBed.inject(Router).url).toBe('/jobs/job-1');
   });
 });

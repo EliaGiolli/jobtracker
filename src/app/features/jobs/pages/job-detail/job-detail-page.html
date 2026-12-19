@@ -9,6 +9,16 @@
       <mat-icon>edit</mat-icon>
       Edit
     </a>
+    <button
+      matButton="outlined"
+      class="delete"
+      type="button"
+      [disabled]="isDeleting()"
+      (click)="delete(job)"
+    >
+      <mat-icon>delete</mat-icon>
+      Delete
+    </button>
   </app-page-header>
 
   <dl class="facts">
@@ -56,6 +66,8 @@
       <p class="notes-empty">No notes yet. Add them from Edit.</p>
     }
   </section>
+} @else if (isDeleting()) {
+  <!-- Deleted: the page is closing, so "not found" must not flash. -->
 } @else if (store.isLoaded()) {
   <app-job-not-found />
 } @else if (store.error(); as error) {
