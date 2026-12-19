@@ -1,5 +1,5 @@
-import { JobRow, toJob, toJobRow } from './job.mapper';
-import { JobDraft } from './job.model';
+import { JobRow, toJob, toJobDraft, toJobRow } from './job.mapper';
+import { EMPTY_JOB_DRAFT, JobDraft } from './job.model';
 
 const ROW: JobRow = {
   id: '6f1c2a0e-0000-4000-8000-000000000001',
@@ -78,6 +78,34 @@ describe('job mapper', () => {
       work_mode: 'remote',
       applied_at: '2026-12-01',
       notes: 'First line\nSecond line',
+    });
+  });
+
+  it('fills the edit form with a saved job, and with empty text where it has no value', () => {
+    expect(toJobDraft(toJob(ROW))).toEqual({
+      title: 'Angular Developer',
+      company: 'Pixel Harbor',
+      url: 'https://www.linkedin.com/jobs/view/1',
+      status: 'applied',
+      location: 'Turin',
+      workMode: 'hybrid',
+      appliedAt: '2026-12-01',
+      notes: 'Sent with a cover letter.',
+    });
+
+    const empty = toJob({
+      ...ROW,
+      url: null,
+      location: null,
+      work_mode: null,
+      applied_at: null,
+      notes: null,
+    });
+    expect(toJobDraft(empty)).toEqual({
+      ...EMPTY_JOB_DRAFT,
+      title: ROW.title,
+      company: ROW.company,
+      status: 'applied',
     });
   });
 });

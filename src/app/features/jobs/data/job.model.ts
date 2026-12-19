@@ -42,3 +42,15 @@ export interface JobDraft {
   appliedAt: string;
   notes: string;
 }
+
+/** The value of the form for a new job. */
+export const EMPTY_JOB_DRAFT: JobDraft = {
+  title: '',
+  company: '',
+  url: '',
+  status: 'saved',
+  location: '',
+  workMode: '',
+  appliedAt: '',
+  notes: '',
+};

@@ -62,3 +62,17 @@ function orNull(text: string): string | null {
   const trimmed = text.trim();
   return trimmed === '' ? null : trimmed;
 }
+
+/** The value of the edit form for a saved job: `''` where the job has no value. */
+export function toJobDraft(job: Job): JobDraft {
+  return {
+    title: job.title,
+    company: job.company,
+    url: job.url ?? '',
+    status: job.status,
+    location: job.location ?? '',
+    workMode: job.workMode ?? '',
+    appliedAt: job.appliedAt ?? '',
+    notes: job.notes ?? '',
+  };
+}
