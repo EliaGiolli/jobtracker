@@ -1,0 +1,35 @@
+@let job = this.job();
+
+<mat-card appearance="outlined" class="card">
+  <div class="top">
+    <app-status-badge [status]="job.status" />
+    @if (job.url; as url) {
+      <a
+        matIconButton
+        class="posting-link"
+        [href]="url"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="postingLabel()"
+        [matTooltip]="postingLabel()"
+      >
+        <mat-icon>open_in_new</mat-icon>
+      </a>
+    }
+  </div>
+
+  <h2 class="title">
+    <a class="title-link" [routerLink]="['/jobs', job.id]">{{ job.title }}</a>
+  </h2>
+  <p class="company">{{ job.company }}</p>
+  @if (details()) {
+    <p class="details">{{ details() }}</p>
+  }
+  <p class="date">
+    @if (job.appliedAt) {
+      Applied on {{ job.appliedAt | date: 'mediumDate' }}
+    } @else {
+      Saved on {{ job.createdAt | date: 'mediumDate' }}
+    }
+  </p>
+</mat-card>

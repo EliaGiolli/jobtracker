@@ -1,0 +1,89 @@
+:host {
+  display: block;
+}
+
+.card {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--app-space-4);
+  transition: background-color 150ms;
+
+  &:hover {
+    background-color: var(--mat-sys-surface-container-low);
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.5rem;
+  margin-block-end: var(--app-space-2);
+}
+
+// Above the stretched title link, so it can still be clicked.
+.posting-link {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  margin: 0;
+  font: var(--mat-sys-title-medium);
+  overflow-wrap: anywhere;
+}
+
+.title-link {
+  color: inherit;
+  text-decoration: none;
+
+  // Stretches the click area of the link over the whole card.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  // The focus ring goes around the card, where the click area is.
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 3px solid var(--mat-sys-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.company,
+.details,
+.date {
+  margin: var(--app-space-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.company {
+  font: var(--mat-sys-body-large);
+}
+
+.details,
+.date {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.date {
+  margin-block-start: var(--app-space-3);
+  font: var(--mat-sys-body-small);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
