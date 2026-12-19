@@ -15,6 +15,11 @@ export const JOBS_ROUTES: Routes = [
     loadComponent: () => import('./pages/job-create/job-create-page').then((m) => m.JobCreatePage),
   },
   {
+    path: ':id',
+    title: 'Job | JobTracker',
+    loadComponent: () => import('./pages/job-detail/job-detail-page').then((m) => m.JobDetailPage),
+  },
+  {
     path: ':id/edit',
     title: 'Edit job | JobTracker',
     canDeactivate: [unsavedChangesGuard],

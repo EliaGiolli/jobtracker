@@ -1,16 +1,10 @@
 @if (job(); as job) {
   <app-page-header heading="Edit job" [description]="job.title + ' at ' + job.company" />
   <app-job-form [form]="jobForm" submitLabel="Save changes">
-    <a matButton routerLink="/jobs">Cancel</a>
+    <a matButton [routerLink]="['/jobs', job.id]">Cancel</a>
   </app-job-form>
 } @else if (store.isLoaded()) {
-  <app-empty-state
-    icon="search_off"
-    heading="Job not found"
-    message="This job does not exist, or it has been deleted."
-  >
-    <a matButton="filled" routerLink="/jobs">Go to your jobs</a>
-  </app-empty-state>
+  <app-job-not-found />
 } @else if (store.error(); as error) {
   <app-page-header heading="Edit job" />
   <p role="alert">{{ error.message }}</p>

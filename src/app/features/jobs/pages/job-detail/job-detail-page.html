@@ -1,0 +1,68 @@
+<a matButton class="back" routerLink="/jobs">
+  <mat-icon>arrow_back</mat-icon>
+  All jobs
+</a>
+
+@if (job(); as job) {
+  <app-page-header [heading]="job.title" [description]="job.company">
+    <a matButton="outlined" [routerLink]="['/jobs', job.id, 'edit']">
+      <mat-icon>edit</mat-icon>
+      Edit
+    </a>
+  </app-page-header>
+
+  <dl class="facts">
+    <div class="fact">
+      <dt>Status</dt>
+      <dd><app-status-badge [status]="job.status" /></dd>
+    </div>
+    <div class="fact">
+      <dt>Location</dt>
+      <dd>{{ job.location ?? 'Not specified' }}</dd>
+    </div>
+    <div class="fact">
+      <dt>Work mode</dt>
+      <dd>{{ job.workMode ? workModeLabels[job.workMode] : 'Not specified' }}</dd>
+    </div>
+    <div class="fact">
+      <dt>Posting</dt>
+      <dd>
+        @if (job.url; as url) {
+          <a class="posting-link" [href]="url" target="_blank" rel="noopener noreferrer">
+            View on {{ job.source === 'other' ? 'the website' : sourceLabels[job.source] }}
+            <mat-icon class="external-icon">open_in_new</mat-icon>
+            <span class="cdk-visually-hidden">(opens in a new tab)</span>
+          </a>
+        } @else {
+          No link saved
+        }
+      </dd>
+    </div>
+    <div class="fact">
+      <dt>Applied on</dt>
+      <dd>{{ job.appliedAt ? (job.appliedAt | date: 'mediumDate') : 'Not applied yet' }}</dd>
+    </div>
+    <div class="fact">
+      <dt>Saved on</dt>
+      <dd>{{ job.createdAt | date: 'mediumDate' }}</dd>
+    </div>
+  </dl>
+
+  <section class="notes" aria-labelledby="notes-heading">
+    <h2 id="notes-heading" class="notes-heading">Notes</h2>
+    @if (job.notes) {
+      <p class="notes-text">{{ job.notes }}</p>
+    } @else {
+      <p class="notes-empty">No notes yet. Add them from Edit.</p>
+    }
+  </section>
+} @else if (store.isLoaded()) {
+  <app-job-not-found />
+} @else if (store.error(); as error) {
+  <p role="alert">{{ error.message }}</p>
+} @else {
+  <div role="status">
+    <span class="cdk-visually-hidden">Loading the job…</span>
+    <app-skeleton [lines]="6" />
+  </div>
+}

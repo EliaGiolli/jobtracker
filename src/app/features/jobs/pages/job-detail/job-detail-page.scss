@@ -1,0 +1,66 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+  max-width: 48rem;
+}
+
+.back {
+  margin-block-end: var(--app-space-3);
+  margin-inline-start: calc(-1 * var(--app-space-3));
+}
+
+// Label above value on phones; two columns of facts from medium up.
+.facts {
+  display: grid;
+  gap: var(--app-space-4);
+  margin: 0 0 var(--app-space-6);
+
+  @include bp.up(medium) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.fact {
+  dt {
+    margin-block-end: var(--app-space-1);
+    color: var(--mat-sys-on-surface-variant);
+    font: var(--mat-sys-label-large);
+  }
+
+  dd {
+    margin: 0;
+    font: var(--mat-sys-body-large);
+    overflow-wrap: anywhere;
+  }
+}
+
+.posting-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-1);
+  color: var(--mat-sys-primary);
+}
+
+.external-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  font-size: 1.125rem;
+}
+
+.notes-heading {
+  margin: 0 0 var(--app-space-2);
+  font: var(--mat-sys-title-medium);
+}
+
+// Keeps the line breaks the user typed.
+.notes-text {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.notes-empty {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+}

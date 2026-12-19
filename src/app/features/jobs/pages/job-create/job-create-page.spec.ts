@@ -66,7 +66,7 @@ describe('JobCreatePage', () => {
     await (await loader.getHarness(MatButtonHarness.with({ text: 'Save job' }))).click();
   }
 
-  it('saves the job and opens the list without asking about unsaved changes', async () => {
+  it('saves the job and opens it without asking about unsaved changes', async () => {
     create.mockResolvedValue(JOB);
 
     await fillAndSave();
@@ -74,7 +74,7 @@ describe('JobCreatePage', () => {
     expect(create).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ title: 'Angular Developer', company: 'Pixel Harbor' }),
     );
-    expect(TestBed.inject(Router).url).toBe('/jobs');
+    expect(TestBed.inject(Router).url).toBe('/jobs/job-1');
     expect(confirm).not.toHaveBeenCalled();
   });
 
