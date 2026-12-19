@@ -93,11 +93,11 @@ Rules for every commit: `npm run format:check`, `npm run lint`, `npm run test:ci
 
 ### PR 7: jobs data layer and store
 
-- [ ] `feat(jobs): add job model and row mapper` 🧪
-- [ ] `feat(jobs): add status metadata and source detection` 🧪
-- [ ] `feat(jobs): add jobs api service`
-- [ ] `feat(jobs): add JobsStore with entities and request status` 🧪
-- [ ] `feat(jobs): add lazy jobs routes`
+- [x] `feat(jobs): add job model and row mapper` 🧪
+- [x] `feat(jobs): add status metadata and source detection` 🧪
+- [x] `feat(jobs): add jobs api service`
+- [x] `feat(jobs): add JobsStore with entities and request status` 🧪
+- [x] `feat(jobs): add lazy jobs routes`
 
 **Done when** the store loads the seed jobs in the local app.
 
