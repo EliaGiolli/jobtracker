@@ -52,6 +52,7 @@ describe('job mapper', () => {
       title: 'Angular Developer',
       company: 'Pixel Harbor',
       url: null,
+      source: 'other',
       status: 'saved',
       location: null,
       work_mode: null,
@@ -60,11 +61,11 @@ describe('job mapper', () => {
     });
   });
 
-  it('trims the text the user typed', () => {
+  it('trims the text the user typed and detects the source from the url', () => {
     const row = toJobRow({
       ...DRAFT,
       title: '  Angular Developer ',
-      url: ' https://example.com/jobs/1 ',
+      url: ' https://it.indeed.com/viewjob?jk=1 ',
       workMode: 'remote',
       appliedAt: '2026-12-01',
       notes: '  First line\nSecond line  ',
@@ -72,7 +73,8 @@ describe('job mapper', () => {
 
     expect(row).toMatchObject({
       title: 'Angular Developer',
-      url: 'https://example.com/jobs/1',
+      url: 'https://it.indeed.com/viewjob?jk=1',
+      source: 'indeed',
       work_mode: 'remote',
       applied_at: '2026-12-01',
       notes: 'First line\nSecond line',
