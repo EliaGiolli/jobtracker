@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { unsavedChangesGuard } from './guards/unsaved-changes.guard';
 
 // Loaded only when a jobs url is opened. The auth guard sits on the parent route in app.routes.ts.
 export const JOBS_ROUTES: Routes = [
@@ -6,5 +7,17 @@ export const JOBS_ROUTES: Routes = [
     path: '',
     title: 'Jobs | JobTracker',
     loadComponent: () => import('./pages/jobs-page').then((m) => m.JobsPage),
+  },
+  {
+    path: 'new',
+    title: 'Add a job | JobTracker',
+    canDeactivate: [unsavedChangesGuard],
+    loadComponent: () => import('./pages/job-create/job-create-page').then((m) => m.JobCreatePage),
+  },
+  {
+    path: ':id/edit',
+    title: 'Edit job | JobTracker',
+    canDeactivate: [unsavedChangesGuard],
+    loadComponent: () => import('./pages/job-edit/job-edit-page').then((m) => m.JobEditPage),
   },
 ];
