@@ -6,7 +6,7 @@ export const JOBS_ROUTES: Routes = [
   {
     path: '',
     title: 'Jobs | JobTracker',
-    loadComponent: () => import('./pages/jobs-page').then((m) => m.JobsPage),
+    loadComponent: () => import('./pages/jobs-list/jobs-list-page').then((m) => m.JobsListPage),
   },
   {
     path: 'new',

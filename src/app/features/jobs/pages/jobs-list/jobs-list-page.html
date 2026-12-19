@@ -1,0 +1,40 @@
+<app-page-header heading="Jobs" description="Every job posting you saved">
+  <a matButton="filled" routerLink="/jobs/new">
+    <mat-icon>add</mat-icon>
+    Add job
+  </a>
+</app-page-header>
+
+@if (store.error(); as error) {
+  <div class="error" role="alert">
+    <p class="error-message">{{ error.message }}</p>
+    <button matButton="outlined" type="button" (click)="retry()">Try again</button>
+  </div>
+}
+
+@if (store.isLoaded()) {
+  @if (store.entities().length > 0) {
+    <ul class="grid">
+      @for (job of store.entities(); track job.id) {
+        <li><app-job-card [job]="job" /></li>
+      }
+    </ul>
+  } @else {
+    <app-empty-state
+      icon="work"
+      heading="No jobs yet"
+      message="Save the job postings you are interested in, then follow each application from here."
+    >
+      <a matButton="filled" routerLink="/jobs/new">Add your first job</a>
+    </app-empty-state>
+  }
+} @else if (!store.error()) {
+  <div role="status">
+    <span class="cdk-visually-hidden">Loading your jobs…</span>
+    <div class="grid">
+      @for (card of skeletonCards; track card) {
+        <app-skeleton class="skeleton-card" [lines]="4" />
+      }
+    </div>
+  </div>
+}
