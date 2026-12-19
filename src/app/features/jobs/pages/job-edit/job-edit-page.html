@@ -16,7 +16,8 @@
   <p role="alert">{{ error.message }}</p>
 } @else {
   <app-page-header heading="Edit job" />
-  <div aria-busy="true" aria-label="Loading the job">
+  <div role="status">
+    <span class="cdk-visually-hidden">Loading the job…</span>
     <app-skeleton [lines]="6" />
   </div>
 }

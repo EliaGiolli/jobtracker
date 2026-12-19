@@ -1,3 +1,4 @@
+@use '@angular/cdk';
 @use '@angular/material' as mat;
 @use './styles/theme-colors';
 @use './styles/layout';
@@ -25,6 +26,9 @@ html {
     @include theme-colors.high-contrast-overrides(color-scheme);
   }
 }
+
+// `.cdk-visually-hidden`: text for screen readers only, such as the label of a loading state.
+@include cdk.a11y-visually-hidden();
 
 body {
   margin: 0;
