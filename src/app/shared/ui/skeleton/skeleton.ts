@@ -2,8 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 
 /**
  * Placeholder lines shown while content loads, shaped like the text that will replace them,
- * so the page does not jump when data arrives. Hidden from screen readers: the loading state
- * must be announced by the container (for example with aria-busy), not by grey bars.
+ * so the page does not jump when data arrives. Hidden from screen readers: the container
+ * announces the loading state, not the grey bars.
+ *
+ * ```html
+ * <div role="status">
+ *   <span class="cdk-visually-hidden">Loading the job…</span>
+ *   <app-skeleton [lines]="6" />
+ * </div>
+ * ```
  */
 @Component({
   selector: 'app-skeleton',
