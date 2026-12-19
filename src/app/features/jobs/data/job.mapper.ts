@@ -1,4 +1,5 @@
 import type { Tables, TablesInsert } from '../../../core/supabase/database.types';
+import { detectSource } from './job-source';
 import type { Job, JobDraft } from './job.model';
 
 /** A row of `jobs` as the api reads it: every column but the owner. */
@@ -8,7 +9,15 @@ export type JobRow = Omit<Tables<'jobs'>, 'user_id'>;
 export type JobRowInput = Required<
   Pick<
     TablesInsert<'jobs'>,
-    'title' | 'company' | 'url' | 'status' | 'location' | 'work_mode' | 'applied_at' | 'notes'
+    | 'title'
+    | 'company'
+    | 'url'
+    | 'source'
+    | 'status'
+    | 'location'
+    | 'work_mode'
+    | 'applied_at'
+    | 'notes'
   >
 >;
 
@@ -32,13 +41,15 @@ export function toJob(row: JobRow): Job {
 
 /**
  * Trims every text and stores an empty optional field as `null`, as the database expects:
- * its `CHECK` constraints refuse blank text.
+ * its `CHECK` constraints refuse blank text. The source follows the url, also when it changes.
  */
 export function toJobRow(draft: JobDraft): JobRowInput {
+  const url = orNull(draft.url);
   return {
     title: draft.title.trim(),
     company: draft.company.trim(),
-    url: orNull(draft.url),
+    url,
+    source: detectSource(url),
     status: draft.status,
     location: orNull(draft.location),
     work_mode: draft.workMode === '' ? null : draft.workMode,
