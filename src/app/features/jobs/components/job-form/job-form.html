@@ -1,0 +1,85 @@
+@let f = form();
+
+<form class="form" [formRoot]="f">
+  <mat-form-field class="title">
+    <mat-label>Job title</mat-label>
+    <input matInput autocomplete="off" [formField]="f.title" />
+    @for (error of f.title().errors(); track error.kind) {
+      <mat-error>{{ error.message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Company</mat-label>
+    <input matInput autocomplete="organization" [formField]="f.company" />
+    @for (error of f.company().errors(); track error.kind) {
+      <mat-error>{{ error.message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Status</mat-label>
+    <mat-select [formField]="f.status">
+      @for (status of statuses; track status) {
+        <mat-option [value]="status">{{ statusMeta[status].label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="wide">
+    <mat-label>Link to the posting</mat-label>
+    <input matInput type="url" inputmode="url" autocomplete="url" [formField]="f.url" />
+    <mat-hint>LinkedIn and Indeed links are recognized.</mat-hint>
+    @for (error of f.url().errors(); track error.kind) {
+      <mat-error>{{ error.message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Location</mat-label>
+    <input matInput autocomplete="off" [formField]="f.location" />
+    @for (error of f.location().errors(); track error.kind) {
+      <mat-error>{{ error.message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Work mode</mat-label>
+    <mat-select [formField]="f.workMode">
+      <mat-option value="">Not specified</mat-option>
+      @for (mode of workModes; track mode) {
+        <mat-option [value]="mode">{{ workModeLabels[mode] }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Applied on</mat-label>
+    <input matInput type="date" [formField]="f.appliedAt" />
+  </mat-form-field>
+
+  <mat-form-field class="wide">
+    <mat-label>Notes</mat-label>
+    <textarea
+      matInput
+      cdkTextareaAutosize
+      cdkAutosizeMinRows="4"
+      cdkAutosizeMaxRows="16"
+      [formField]="f.notes"
+    ></textarea>
+    @for (error of f.notes().errors(); track error.kind) {
+      <mat-error>{{ error.message }}</mat-error>
+    }
+  </mat-form-field>
+
+  @for (error of f().errors(); track error.kind) {
+    <p class="form-error wide" role="alert">{{ error.message }}</p>
+  }
+
+  <div class="actions wide">
+    <ng-content />
+    <button matButton="filled" type="submit">
+      {{ f().submitting() ? 'Saving…' : submitLabel() }}
+    </button>
+  </div>
+</form>
