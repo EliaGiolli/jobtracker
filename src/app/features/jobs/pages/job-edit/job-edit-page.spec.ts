@@ -71,7 +71,7 @@ describe('JobEditPage', () => {
       'job-1',
       expect.objectContaining({ title: 'Senior Angular Developer', location: 'Turin' }),
     );
-    expect(TestBed.inject(Router).url).toBe('/jobs');
+    expect(TestBed.inject(Router).url).toBe('/jobs/job-1');
   });
 
   it('says the job was not found when the user has no job with that id', async () => {

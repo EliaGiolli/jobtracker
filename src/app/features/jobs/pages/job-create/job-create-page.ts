@@ -37,7 +37,7 @@ export class JobCreatePage implements HasUnsavedChanges {
         // Saved: leaving the page must not ask about unsaved changes.
         this.jobForm().reset();
         this.notifier.success('Job saved.');
-        await this.router.navigateByUrl('/jobs');
+        await this.router.navigate(['/jobs', job.id]);
         return;
       },
       onInvalid: (field) => field().errorSummary()[0]?.fieldTree().focusBoundControl(),
